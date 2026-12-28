@@ -72,6 +72,93 @@
     popupMuted: false
   };
 
+  var revealObserver = null;
+  var prefersReducedMotion = false;
+  try {
+    prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  } catch (e) {
+    prefersReducedMotion = false;
+  }
+
+  function showToast(message, type) {
+    var container = qs("#toast-container");
+    if (!container || !message) return;
+
+    while (container.children.length >= 3) {
+      container.removeChild(container.firstChild);
+    }
+
+    var toast = document.createElement("div");
+    toast.className = "toast-item" + (type ? " is-" + type : "");
+    toast.textContent = message;
+    container.appendChild(toast);
+
+    setTimeout(function () {
+      toast.classList.add("is-leaving");
+      setTimeout(function () {
+        if (toast.parentNode) toast.parentNode.removeChild(toast);
+      }, 280);
+    }, 3200);
+  }
+
+  function closeMobileDrawer() {
+    var drawer = qs("#mobile-drawer");
+    var btn = qs("#mobile-menu-btn");
+    if (drawer) drawer.hidden = true;
+    if (btn) btn.setAttribute("aria-expanded", "false");
+  }
+
+  var REVEAL_SELECTORS = [
+    ".news-card",
+    ".featured-news",
+    ".resident-card",
+    ".board-card",
+    ".location-card",
+    ".tck-raid-card",
+    ".tck-poster-card",
+    ".hotel-room-card",
+    ".station-line-card",
+    ".poster-card",
+    ".video-card",
+    ".timeline-card",
+    ".subpage-gallery-card"
+  ].join(", ");
+
+  function setupScrollReveal() {
+    if (prefersReducedMotion || typeof IntersectionObserver === "undefined") {
+      revealObserver = null;
+      return;
+    }
+    revealObserver = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
+    );
+  }
+
+  function observeRevealItems(root) {
+    var scope = root || document;
+    var items = qsa(REVEAL_SELECTORS, scope);
+    if (!items.length) return;
+
+    items.forEach(function (el, idx) {
+      if (el.classList.contains("is-visible")) return;
+      if (!revealObserver) {
+        el.classList.add("reveal-item", "is-visible");
+        return;
+      }
+      el.classList.add("reveal-item");
+      el.style.setProperty("--reveal-delay", ((idx % 6) * 45) + "ms");
+      revealObserver.observe(el);
+    });
+  }
+
   function escapeHtml(str) {
     return String(str)
       .replace(/&/g, "&amp;")
@@ -148,6 +235,8 @@
       document.activeElement.blur();
     }
 
+    closeMobileDrawer();
+
     if (window.location.hash !== "#" + target) {
       try {
         if (!opts.isInit && !opts.isBack && !opts.fromHashChange) {
@@ -161,6 +250,11 @@
     }
 
     updateBackButton();
+
+    var activeSection = qs('.page-view[data-page="' + target + '"]');
+    if (activeSection) {
+      observeRevealItems(activeSection);
+    }
 
     if (opts.scrollToId) {
       setTimeout(function () {
@@ -385,6 +479,7 @@
         );
       })
       .join("");
+    observeRevealItems(grid);
   }
 
   var BOARD_CATEGORY_LABELS = {
@@ -535,6 +630,7 @@
         );
       })
       .join("");
+    observeRevealItems(grid);
   }
 
   function renderTckRules() {
@@ -689,6 +785,10 @@
         "<p>" + escapeHtml(marker.desc) + "</p>" +
         (ctaHtml ? '<div class="map-detail-actions">' + ctaHtml + "</div>" : "") +
       "</div>";
+
+    detailBox.classList.remove("is-updating");
+    void detailBox.offsetWidth;
+    detailBox.classList.add("is-updating");
   }
 
   function selectMapMarker(markerId) {
@@ -810,6 +910,7 @@
         );
       })
       .join("");
+    observeRevealItems(grid);
   }
 
   function renderCinemaPosters() {
@@ -1120,6 +1221,11 @@
     if (!nameInput || !serviceSelect || !resultBox) return;
 
     resultBox.innerHTML = evaluateCnap(nameInput.value, serviceSelect.value);
+    var isApproved = Boolean(qs(".cnap-outcome.is-approved", resultBox));
+    showToast(
+      isApproved ? "✅ Електронний талон ЦНАП сформовано!" : "⛔ Помилка 403 — перевірте ім'я у терміналі ЦНАП",
+      isApproved ? "ok" : "danger"
+    );
   }
 
   /* ===========================
@@ -1151,6 +1257,7 @@
     }
     state.syrnikExcuseIdx = (state.syrnikExcuseIdx + 1) % data.syrnikExcuses.length;
     updateSyrnikUi();
+    showToast("🔨 Прогрес Діми Сирніка оновлено: " + state.syrnikPercent + "%", "warn");
   }
 
   /* ===========================
@@ -1609,6 +1716,7 @@
           "» запалено!</strong><p style='margin:6px 0 0;'>" +
           escapeHtml(CANDLE_RESPONSES[intentKey] || "Намір передано отцю sovaHays у Церкві Матінки Божої.") +
           "</p>";
+        showToast("🕯️ Свічку запалено! Всього благословень: " + state.candleCount, "ok");
       });
     }
 
@@ -1650,6 +1758,7 @@
             escapeHtml(nights) +
             ". Голубці на сніданок чекатимуть о 07:00.</p>";
         }
+        showToast("🏨 Номер у Готелі «HOTEL» заброньовано для " + guest + "!", "ok");
       });
     }
 
@@ -1762,6 +1871,12 @@
             escapeHtml(wclass) +
             "</p>";
         }
+        showToast(
+          specialPass
+            ? "👑 Видрукувано VIP-перепустку для " + specialPass.name + "!"
+            : "🎫 Залізничний квиток Create видрукувано!",
+          "ok"
+        );
       });
     }
 
@@ -1861,6 +1976,7 @@
           }
           saveBoardState();
           renderBoard();
+          showToast("🗑️ Оголошення видалено з дошки", "warn");
         }
       });
     }
@@ -1957,12 +2073,17 @@
           });
         }
 
+        var wasEditingBoard = Boolean(state.editingBoardId);
         saveBoardState();
         var wrap = qs("#board-form-wrap");
         if (wrap) wrap.hidden = true;
         resetBoardFormMode();
         if (toggleBoardBtn) toggleBoardBtn.textContent = "➕ Подати оголошення";
         renderBoard();
+        showToast(
+          wasEditingBoard ? "💾 Зміни в оголошенні збережено!" : "📌 Оголошення прикріплено на дошку!",
+          "ok"
+        );
       });
     }
 
@@ -2013,6 +2134,7 @@
         status.hidden = false;
         status.textContent =
           "📞 Дзвінок прийнято! Вася Гудман уже виїжджає до вас із пачкою бланків ЦНАП та алібі на всі випадки життя.";
+        showToast("⚖️ Вася Гудман прийняв виклик!", "ok");
       });
     }
 
@@ -2222,6 +2344,7 @@
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape") {
         closeAllModals();
+        closeMobileDrawer();
         return;
       }
       var lb = qs("#lightbox-modal");
@@ -2230,6 +2353,39 @@
         if (e.key === "ArrowRight") qs("#lb-next").click();
       }
     });
+
+    var mobileMenuBtn = qs("#mobile-menu-btn");
+    var mobileDrawer = qs("#mobile-drawer");
+    if (mobileMenuBtn && mobileDrawer) {
+      mobileMenuBtn.addEventListener("click", function () {
+        var willOpen = mobileDrawer.hidden;
+        mobileDrawer.hidden = !willOpen;
+        mobileMenuBtn.setAttribute("aria-expanded", String(willOpen));
+      });
+    }
+
+    var headerEl = qs(".site-header");
+    var scrollTopBtn = qs("#scroll-top-btn");
+    function handleWindowScroll() {
+      var y = window.scrollY || window.pageYOffset || 0;
+      if (headerEl) headerEl.classList.toggle("is-scrolled", y > 12);
+      if (scrollTopBtn) {
+        if (y > 400) {
+          scrollTopBtn.hidden = false;
+          scrollTopBtn.classList.add("is-visible");
+        } else {
+          scrollTopBtn.classList.remove("is-visible");
+        }
+      }
+    }
+    window.addEventListener("scroll", handleWindowScroll, { passive: true });
+    handleWindowScroll();
+
+    if (scrollTopBtn) {
+      scrollTopBtn.addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });
+      });
+    }
   }
 
   /* ===========================
@@ -2237,6 +2393,7 @@
   =========================== */
   function init() {
     loadBoardState();
+    setupScrollReveal();
     renderTicker();
     renderCnapServices();
     renderNews();

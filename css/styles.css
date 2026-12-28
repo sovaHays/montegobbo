@@ -20,7 +20,13 @@
   --cinema-red: #9e1b2d;
   --cinema-gold: #f0b94b;
   --radius: 14px;
-  --shadow: 0 10px 28px rgba(20, 40, 75, 0.08);
+  --radius-sm: 10px;
+  --radius-lg: 18px;
+  --shadow-sm: 0 2px 8px rgba(20, 40, 75, 0.06), 0 1px 2px rgba(20, 40, 75, 0.04);
+  --shadow: 0 10px 28px rgba(20, 40, 75, 0.09), 0 2px 6px rgba(20, 40, 75, 0.04);
+  --shadow-lg: 0 18px 44px rgba(14, 28, 56, 0.14), 0 4px 12px rgba(14, 28, 56, 0.06);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
   --font-display: "Unbounded", system-ui, -apple-system, sans-serif;
   --font-body: "Manrope", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -4617,5 +4623,728 @@ textarea {
 @media (max-width: 860px) {
   .tck-posters-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* =====================================================================
+   UI/UX & ANIMATION POLISH PASS
+===================================================================== */
+
+/* 1. Custom subtle scrollbar & accessible focus outlines */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--surface-alt);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c5bfb0;
+  border-radius: 999px;
+  border: 2px solid var(--surface-alt);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9fa7b8;
+}
+
+:focus-visible {
+  outline: 2.5px solid var(--ua-blue);
+  outline-offset: 2px;
+}
+
+.casino-section :focus-visible,
+.cinema-section :focus-visible,
+.site-footer :focus-visible {
+  outline-color: var(--ua-yellow);
+}
+
+/* 2. Typography polish & tabular numerals */
+h1, h2, h3, h4 {
+  text-wrap: balance;
+}
+
+.eyebrow,
+.official-pill,
+.coords-pill,
+.tag-badge,
+.resident-badge,
+.location-tag {
+  letter-spacing: 0.065em;
+}
+
+.stat-num,
+.syrnik-percent,
+.board-date,
+.board-price,
+.hotel-room-price,
+.location-coords,
+.map-detail-coords,
+.map-list-coords,
+.wanted-stats-box strong,
+#candle-count,
+.train-code,
+.video-duration,
+.poster-time {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 3. Section depth gradients */
+.cnap-section {
+  background:
+    radial-gradient(ellipse 80% 45% at 15% 0%, rgba(0, 87, 183, 0.06), transparent 60%),
+    radial-gradient(ellipse 70% 40% at 88% 12%, rgba(255, 215, 0, 0.08), transparent 60%),
+    linear-gradient(180deg, #edeae0 0%, var(--bg) 100%);
+}
+
+.tck-section {
+  background:
+    radial-gradient(ellipse 75% 40% at 85% 0%, rgba(76, 98, 43, 0.08), transparent 60%),
+    linear-gradient(180deg, #eef0e8 0%, var(--bg) 55%);
+}
+
+.news-section {
+  background:
+    radial-gradient(ellipse 70% 35% at 50% 0%, rgba(20, 40, 75, 0.045), transparent 65%),
+    var(--bg);
+}
+
+.residents-section {
+  background:
+    radial-gradient(ellipse 75% 40% at 20% 0%, rgba(0, 87, 183, 0.055), transparent 60%),
+    linear-gradient(180deg, #ebe7dc 0%, var(--surface-alt) 100%);
+}
+
+.locations-section,
+.subpage-section:not(.casino-section) {
+  background:
+    radial-gradient(ellipse 80% 40% at 80% 0%, rgba(0, 87, 183, 0.05), transparent 60%),
+    linear-gradient(180deg, #f2efe7 0%, var(--bg) 48%);
+}
+
+.casino-section {
+  background:
+    radial-gradient(circle at 50% -10%, rgba(240, 185, 75, 0.14) 0%, transparent 45%),
+    radial-gradient(circle at top center, #143c2c 0%, #091311 65%);
+}
+
+/* 4. Header glassmorphism, scroll shadow & smooth dropdowns */
+.site-header {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(14px) saturate(145%);
+  -webkit-backdrop-filter: blur(14px) saturate(145%);
+  transition: box-shadow 0.25s var(--ease-out), background 0.25s var(--ease-out), border-color 0.25s var(--ease-out);
+}
+
+.site-header.is-scrolled {
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 8px 26px rgba(11, 23, 46, 0.1);
+  border-bottom-color: rgba(20, 40, 75, 0.12);
+}
+
+.brand-heart {
+  transition: transform 0.2s var(--ease-spring), box-shadow 0.2s ease;
+}
+
+.brand:hover .brand-heart {
+  transform: translateY(-1px) scale(1.03);
+  box-shadow: 0 6px 14px rgba(11, 23, 46, 0.2);
+}
+
+.main-nav > a,
+.nav-trigger {
+  position: relative;
+  border-bottom: none;
+}
+
+.main-nav > a::after,
+.nav-trigger::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 2px;
+  height: 2.5px;
+  border-radius: 999px;
+  background: var(--ua-blue);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.22s var(--ease-out);
+}
+
+.main-nav > a.is-active::after,
+.nav-dropdown.is-active > .nav-trigger::after {
+  transform: scaleX(1);
+}
+
+.main-nav > a:hover::after,
+.nav-dropdown:hover > .nav-trigger::after {
+  transform: scaleX(0.65);
+}
+
+.dropdown-menu {
+  display: block;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(8px) scale(0.98);
+  transform-origin: top left;
+  transition: opacity 0.18s var(--ease-out), transform 0.22s var(--ease-out), visibility 0.18s;
+}
+
+.nav-dropdown:hover .dropdown-menu,
+.nav-dropdown:focus-within .dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+
+.dropdown-panel {
+  border-color: rgba(20, 40, 75, 0.12);
+  box-shadow: var(--shadow-lg);
+}
+
+.dropdown-panel a {
+  transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+.dropdown-panel a:hover {
+  transform: translateX(3px);
+}
+
+.mobile-drawer {
+  animation: drawer-slide 0.22s var(--ease-out);
+  max-height: calc(100vh - 68px);
+  overflow-y: auto;
+  box-shadow: 0 18px 34px rgba(11, 23, 46, 0.16);
+}
+
+.mobile-drawer a.is-active {
+  background: #edf3fc;
+  color: var(--ua-blue);
+  box-shadow: inset 3px 0 0 var(--ua-blue);
+}
+
+@keyframes drawer-slide {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 5. Page transition */
+.page-view.is-active {
+  animation: page-fade 0.28s var(--ease-out);
+}
+
+@keyframes page-fade {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 6. Hero entrance choreography & ambient motion */
+@keyframes hero-rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes live-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.65; transform: scale(1.06); }
+}
+
+.hero-badge-row {
+  animation: hero-rise 0.45s var(--ease-out) both;
+}
+
+.hero-title {
+  animation: hero-rise 0.52s var(--ease-out) 0.08s both;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+}
+
+.hero-subtitle {
+  animation: hero-rise 0.52s var(--ease-out) 0.16s both;
+}
+
+.hero-cta {
+  animation: hero-rise 0.52s var(--ease-out) 0.24s both;
+}
+
+.hero-stats {
+  animation: hero-rise 0.56s var(--ease-out) 0.32s both;
+}
+
+.hero-scrim {
+  background: linear-gradient(
+    112deg,
+    rgba(8, 18, 38, 0.94) 0%,
+    rgba(12, 28, 56, 0.8) 52%,
+    rgba(8, 18, 38, 0.52) 100%
+  );
+}
+
+.stat-tile {
+  background: rgba(12, 25, 50, 0.66);
+  backdrop-filter: blur(12px) saturate(135%);
+  -webkit-backdrop-filter: blur(12px) saturate(135%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  transition: transform 0.22s var(--ease-out), border-color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
+}
+
+.stat-tile:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 215, 0, 0.5);
+  background: rgba(14, 30, 60, 0.78);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+}
+
+.live-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.live-dot::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #5ee68a;
+  box-shadow: 0 0 8px #5ee68a;
+  animation: live-pulse 1.8s ease-in-out infinite;
+}
+
+/* 7. Tactile button polish */
+.btn {
+  transition: transform 0.18s var(--ease-out), box-shadow 0.2s var(--ease-out), background 0.2s ease, border-color 0.2s ease, filter 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: scale(0.98) translateY(0);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 10px 22px rgba(0, 87, 183, 0.34);
+}
+
+.btn-goodman:hover {
+  box-shadow: 0 10px 24px rgba(245, 196, 0, 0.42);
+}
+
+.btn-tomato:hover,
+.btn-tomato-pill:hover {
+  box-shadow: 0 10px 22px rgba(216, 54, 42, 0.34);
+}
+
+.chip-btn {
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+.chip-btn:hover {
+  color: var(--ua-blue);
+  transform: translateY(-1px);
+}
+
+.chip-btn:active {
+  transform: scale(0.96);
+}
+
+.filter-btn {
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.15s ease, box-shadow 0.18s ease;
+}
+
+.filter-btn:hover:not(.active) {
+  border-color: var(--ua-blue);
+  color: var(--ua-blue);
+  transform: translateY(-1px);
+}
+
+.filter-btn.active {
+  box-shadow: 0 4px 12px rgba(20, 40, 75, 0.2);
+}
+
+/* 8. Scroll-triggered staggered reveal */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.48s var(--ease-out) var(--reveal-delay, 0ms),
+    transform 0.52s var(--ease-out) var(--reveal-delay, 0ms);
+}
+
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 9. Card hover elevation & smooth image zoom */
+.news-card,
+.featured-news,
+.resident-card,
+.tck-raid-card,
+.hotel-room-card,
+.station-line-card,
+.timeline-card,
+.subpage-pill-card,
+.board-card {
+  transition: transform 0.24s var(--ease-out), box-shadow 0.24s var(--ease-out), border-color 0.22s ease;
+}
+
+.news-card:hover,
+.featured-news:hover,
+.resident-card:hover,
+.tck-raid-card:hover,
+.hotel-room-card:hover,
+.station-line-card:hover,
+.timeline-card:hover,
+.board-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.news-card-img,
+.featured-news-img,
+.resident-media img,
+.station-line-card img,
+.timeline-card img,
+.hotel-room-img,
+.subpage-gallery-card img,
+.map-detail-media img,
+.church-mini-row img,
+.hotel-mini-row img,
+.casino-mini-grid img {
+  transition: transform 0.42s var(--ease-out);
+}
+
+.news-card:hover .news-card-img:not(.is-poster),
+.featured-news:hover .featured-news-img,
+.resident-card:hover .resident-media:not(.is-skin-preview) img,
+.station-line-card:hover img,
+.timeline-card:hover img,
+.hotel-room-card:hover .hotel-room-img,
+.subpage-gallery-card:hover img {
+  transform: scale(1.045);
+}
+
+.news-card,
+.featured-news,
+.station-line-card,
+.timeline-card,
+.hotel-room-card,
+.subpage-gallery-card,
+.map-detail-media {
+  overflow: hidden;
+}
+
+.news-card-foot,
+.resident-foot,
+.board-card-foot {
+  margin-top: auto;
+}
+
+/* 10. Animated Syrnik progress bar shimmer */
+@keyframes syrnik-stripes {
+  from { background-position: 0 0; }
+  to { background-position: 28px 0; }
+}
+
+.progress-fill {
+  background-size: 28px 28px;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #f5c400,
+    #f5c400 7px,
+    #df8b00 7px,
+    #df8b00 14px
+  );
+  animation: syrnik-stripes 1.4s linear infinite;
+  box-shadow: 0 0 12px rgba(245, 196, 0, 0.5);
+  transition: width 0.42s var(--ease-out);
+}
+
+/* 11. Interactive Map polish */
+@keyframes pin-ring {
+  0% { transform: scale(1); opacity: 0.7; }
+  100% { transform: scale(1.95); opacity: 0; }
+}
+
+.map-pin-dot {
+  position: relative;
+}
+
+.map-pin.is-active .map-pin-dot::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 2.5px solid var(--ua-yellow);
+  pointer-events: none;
+  animation: pin-ring 1.6s ease-out infinite;
+}
+
+.city-map-detail.is-updating {
+  animation: map-detail-swap 0.24s var(--ease-out);
+}
+
+@keyframes map-detail-swap {
+  from { opacity: 0.4; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 12. Board form & result entrances */
+.board-form-card:not([hidden]) {
+  animation: form-reveal 0.26s var(--ease-out);
+}
+
+@keyframes form-reveal {
+  from { opacity: 0; transform: translateY(-10px) scale(0.99); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.cnap-outcome {
+  animation: outcome-pop 0.3s var(--ease-out);
+}
+
+.cnap-outcome.is-error {
+  animation: cnap-shake 0.42s ease;
+}
+
+.subpage-result:not([hidden]) {
+  animation: outcome-pop 0.26s var(--ease-out);
+}
+
+@keyframes outcome-pop {
+  from { opacity: 0; transform: translateY(8px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* 13. Casino zone hover glow & Cinema poster lift */
+.casino-zone-card:hover {
+  border-color: rgba(240, 185, 75, 0.65);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.42), 0 0 0 1px rgba(240, 185, 75, 0.2);
+}
+
+.poster-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 34px rgba(0, 0, 0, 0.45), 0 0 22px rgba(240, 185, 75, 0.28);
+}
+
+.play-circle {
+  transition: transform 0.24s var(--ease-spring), background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.video-thumb-btn:hover .play-circle {
+  transform: translate(-50%, -50%) scale(1.12);
+  background: rgba(190, 32, 54, 0.96);
+  box-shadow: 0 0 28px rgba(240, 185, 75, 0.45);
+}
+
+/* 14. Modal & Lightbox open transitions */
+.modal:not([hidden]) .modal-backdrop {
+  animation: modal-backdrop-in 0.22s ease;
+}
+
+.modal:not([hidden]) .modal-dialog {
+  animation: modal-dialog-in 0.28s var(--ease-out);
+}
+
+@keyframes modal-backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modal-dialog-in {
+  from { opacity: 0; transform: translateY(16px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.modal-close {
+  transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+}
+
+.modal-close:hover {
+  transform: rotate(90deg);
+  background: var(--crimson);
+  border-color: var(--crimson);
+}
+
+/* 15. Scroll-to-Top button */
+.scroll-top-btn {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 65;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 2px solid var(--ua-yellow);
+  background: var(--navy);
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: 800;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(11, 23, 46, 0.3);
+  opacity: 0;
+  transform: translateY(12px) scale(0.92);
+  pointer-events: none;
+  transition: opacity 0.22s var(--ease-out), transform 0.22s var(--ease-out), background 0.18s ease, box-shadow 0.18s ease;
+}
+
+.scroll-top-btn.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.scroll-top-btn[hidden] {
+  display: grid;
+}
+
+.scroll-top-btn:hover {
+  background: var(--ua-blue);
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 14px 28px rgba(0, 87, 183, 0.36);
+}
+
+/* 16. Toast notifications */
+.toast-container {
+  position: fixed;
+  right: 22px;
+  bottom: 80px;
+  z-index: 95;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  pointer-events: none;
+  max-width: min(360px, calc(100vw - 32px));
+}
+
+.toast-item {
+  pointer-events: auto;
+  background: var(--navy-deep);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-left: 4px solid var(--ua-yellow);
+  border-radius: 12px;
+  padding: 11px 15px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.35;
+  box-shadow: 0 14px 32px rgba(8, 16, 30, 0.34);
+  animation: toast-in 0.26s var(--ease-out);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.toast-item.is-ok {
+  border-left-color: #4ade80;
+}
+
+.toast-item.is-warn {
+  border-left-color: #fbbf24;
+}
+
+.toast-item.is-danger {
+  border-left-color: #f87171;
+}
+
+.toast-item.is-leaving {
+  opacity: 0;
+  transform: translateX(18px);
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(10px) translateX(10px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) translateX(0) scale(1); }
+}
+
+/* 17. Responsive polish */
+@media (max-width: 768px) {
+  .section {
+    padding: 46px 0;
+  }
+
+  .hero {
+    min-height: 430px;
+    padding: 36px 0 32px;
+  }
+
+  .scroll-top-btn {
+    right: 16px;
+    bottom: 16px;
+    width: 42px;
+    height: 42px;
+  }
+
+  .toast-container {
+    right: 16px;
+    left: 16px;
+    bottom: 68px;
+    align-items: stretch;
+    max-width: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .hero-cta .btn {
+    width: 100%;
+  }
+
+  .modal {
+    padding: 12px;
+  }
+
+  .modal-goodman,
+  .modal-tomato,
+  .modal-eggs,
+  .article-body {
+    padding: 18px;
+  }
+
+  .city-map-viewport {
+    aspect-ratio: 4 / 3;
+  }
+
+  .map-hud-elevation {
+    display: none;
+  }
+}
+
+/* 18. Accessibility: Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .ticker-track {
+    animation: none;
+  }
+
+  .reveal-item {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .vip-vasya-ticket::before,
+  .cnap-outcome.is-vip-vasya::before,
+  .map-pin.is-active .map-pin-dot::after,
+  .live-dot::before {
+    animation: none !important;
   }
 }
