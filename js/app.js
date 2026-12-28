@@ -593,18 +593,18 @@
         }
 
         var priceHtml = p.price
-          ? '<div class="board-price">💰 ' + escapeHtml(p.price) + "</div>"
+          ? '<div class="board-price">' + escapeHtml(p.price) + "</div>"
           : "";
 
         return (
           '<article class="board-card pin-' + escapeHtml(pinColor) + '">' +
             '<div class="board-card-top">' +
-              '<span class="board-pin" aria-hidden="true">📌</span>' +
+              '<span class="board-pin-dot pin-dot-' + escapeHtml(pinColor) + '" aria-hidden="true"></span>' +
               '<span class="tag-badge' + (p.category === "urgent" ? " tag-danger" : "") + '">' + escapeHtml(p.categoryLabel || BOARD_CATEGORY_LABELS[p.category] || "Оголошення") + "</span>" +
               '<span class="board-date">' + escapeHtml(p.date || "Щойно") + "</span>" +
               '<div class="board-card-controls">' +
-                '<button type="button" class="board-icon-btn" data-edit-board="' + escapeHtml(p.id) + '" title="Редагувати оголошення" aria-label="Редагувати оголошення">✏️</button>' +
-                '<button type="button" class="board-icon-btn is-delete" data-delete-board="' + escapeHtml(p.id) + '" title="Видалити оголошення" aria-label="Видалити оголошення">🗑️</button>' +
+                '<button type="button" class="board-icon-btn" data-edit-board="' + escapeHtml(p.id) + '" title="Редагувати оголошення" aria-label="Редагувати оголошення">Змін.</button>' +
+                '<button type="button" class="board-icon-btn is-delete" data-delete-board="' + escapeHtml(p.id) + '" title="Видалити оголошення" aria-label="Видалити оголошення">×</button>' +
               "</div>" +
             "</div>" +
             "<h3>" + escapeHtml(p.title) + "</h3>" +
@@ -772,7 +772,7 @@
           '<span class="tag-badge">' + escapeHtml(marker.categoryLabel) + "</span>" +
           '<span class="map-detail-coords">X: ' + marker.x + " · Y: " + marker.y + " · Z: " + marker.z + "</span>" +
         "</div>" +
-        "<h3>" + escapeHtml(marker.icon + " " + marker.name) + "</h3>" +
+        "<h3>" + escapeHtml(marker.name) + "</h3>" +
         "<p>" + escapeHtml(marker.desc) + "</p>" +
         (ctaHtml ? '<div class="map-detail-actions">' + ctaHtml + "</div>" : "") +
       "</div>";
@@ -827,7 +827,7 @@
 
         return (
           '<button type="button" class="' + cls + '" data-map-id="' + escapeHtml(m.id) + '" style="left: ' + leftPct + "%; top: " + topPct + '%;" aria-label="' + escapeHtml(m.name) + ' (X: ' + m.x + ', Y: ' + m.y + ', Z: ' + m.z + ')">' +
-            '<span class="map-pin-dot" aria-hidden="true">' + escapeHtml(m.icon) + "</span>" +
+            '<span class="map-pin-dot" aria-hidden="true"></span>' +
             '<span class="map-pin-label">' + escapeHtml(m.name) + "</span>" +
           "</button>"
         );
@@ -840,7 +840,7 @@
           var isActive = selected && m.id === selected.id;
           return (
             '<button type="button" class="map-list-item' + (isActive ? " is-active" : "") + '" data-map-select="' + escapeHtml(m.id) + '">' +
-              '<span class="map-list-icon" aria-hidden="true">' + escapeHtml(m.icon) + "</span>" +
+              '<span class="map-list-dot pin-cat-' + escapeHtml(m.category) + '" aria-hidden="true"></span>' +
               '<span class="map-list-text">' +
                 "<strong>" + escapeHtml(m.name) + "</strong>" +
                 "<small>Y: " + m.y + " · " + escapeHtml(m.categoryLabel) + "</small>" +
@@ -893,7 +893,7 @@
               '<span class="location-tag">' + escapeHtml(loc.tag) + "</span>" +
             "</div>" +
             '<div class="location-body">' +
-              '<div class="location-coords">📍 ' + escapeHtml(loc.coords) + "</div>" +
+              '<div class="location-coords">' + escapeHtml(loc.coords) + "</div>" +
               "<h3>" + escapeHtml(loc.name) + "</h3>" +
               "<p>" + escapeHtml(loc.shortDesc) + "</p>" +
             "</div>" +
@@ -1038,7 +1038,7 @@
 
   function buildErrorHtml(stamp, title, message, showBecomeVasya) {
     var fixBtn = showBecomeVasya
-      ? '<button type="button" class="btn btn-primary" id="become-vasya-btn">🔄 Автоматично стати «Вася»</button>'
+      ? '<button type="button" class="btn btn-primary" id="become-vasya-btn">Автоматично стати «Вася»</button>'
       : "";
 
     return (
@@ -1048,7 +1048,7 @@
         "<p>" + escapeHtml(message) + "</p>" +
         '<div class="outcome-actions">' +
           fixBtn +
-          '<button type="button" class="btn btn-goodman" data-open-goodman>⚖️ Оскаржити через Васю Гудмана</button>' +
+          '<button type="button" class="btn btn-goodman" data-open-goodman>Оскаржити через Васю Гудмана</button>' +
         "</div>" +
       "</div>"
     );
@@ -1214,7 +1214,7 @@
     resultBox.innerHTML = evaluateCnap(nameInput.value, serviceSelect.value);
     var isApproved = Boolean(qs(".cnap-outcome.is-approved", resultBox));
     showToast(
-      isApproved ? "✅ Електронний талон ЦНАП сформовано!" : "⛔ Помилка 403 — перевірте ім'я у терміналі ЦНАП",
+      isApproved ? "Електронний талон ЦНАП сформовано" : "Помилка 403 — перевірте ім'я у терміналі ЦНАП",
       isApproved ? "ok" : "danger"
     );
   }
@@ -1236,7 +1236,7 @@
     if (bar) bar.setAttribute("aria-valuenow", String(state.syrnikPercent));
     if (excuseEl) {
       var exc = data.syrnikExcuses[state.syrnikExcuseIdx % data.syrnikExcuses.length];
-      excuseEl.textContent = "💬 Актуальна відмазка: «" + exc + "»";
+      excuseEl.textContent = "Актуальна відмазка: «" + exc + "»";
     }
   }
 
@@ -1248,7 +1248,7 @@
     }
     state.syrnikExcuseIdx = (state.syrnikExcuseIdx + 1) % data.syrnikExcuses.length;
     updateSyrnikUi();
-    showToast("🔨 Прогрес Діми Сирніка оновлено: " + state.syrnikPercent + "%", "warn");
+    showToast("Прогрес Діми Сирніка: " + state.syrnikPercent + "%", "warn");
   }
 
   /* ===========================
@@ -1707,7 +1707,7 @@
           "» запалено!</strong><p style='margin:6px 0 0;'>" +
           escapeHtml(CANDLE_RESPONSES[intentKey] || "Намір передано отцю sovaHays у Церкві Матінки Божої.") +
           "</p>";
-        showToast("🕯️ Свічку запалено! Всього благословень: " + state.candleCount, "ok");
+        showToast("Свічку запалено. Всього благословень: " + state.candleCount, "ok");
       });
     }
 
@@ -1749,7 +1749,7 @@
             escapeHtml(nights) +
             ". Голубці на сніданок чекатимуть о 07:00.</p>";
         }
-        showToast("🏨 Номер у Готелі «HOTEL» заброньовано для " + guest + "!", "ok");
+        showToast("Номер у Готелі «HOTEL» заброньовано для " + guest, "ok");
       });
     }
 
@@ -1864,8 +1864,8 @@
         }
         showToast(
           specialPass
-            ? "👑 Видрукувано VIP-перепустку для " + specialPass.name + "!"
-            : "🎫 Залізничний квиток Create видрукувано!",
+            ? "Видрукувано перепустку для " + specialPass.name
+            : "Залізничний квиток Create видрукувано",
           "ok"
         );
       });
@@ -1892,11 +1892,11 @@
         if (wrap.hidden) {
           resetBoardFormMode();
           wrap.hidden = false;
-          toggleBoardBtn.textContent = "✕ Сховати форму";
+          toggleBoardBtn.textContent = "Сховати форму";
         } else {
           wrap.hidden = true;
           resetBoardFormMode();
-          toggleBoardBtn.textContent = "➕ Подати оголошення";
+          toggleBoardBtn.textContent = "Подати оголошення";
         }
       });
     }
@@ -1907,7 +1907,7 @@
         var wrap = qs("#board-form-wrap");
         if (wrap) wrap.hidden = true;
         resetBoardFormMode();
-        if (toggleBoardBtn) toggleBoardBtn.textContent = "➕ Подати оголошення";
+        if (toggleBoardBtn) toggleBoardBtn.textContent = "Подати оголошення";
       });
     }
 
@@ -1931,14 +1931,14 @@
           var submitBtn = qs("#board-submit-btn");
           var cancelBtn = qs("#cancel-board-edit-btn");
           var wrap = qs("#board-form-wrap");
-          if (heading) heading.textContent = "✏️ Редагувати оголошення";
-          if (submitBtn) submitBtn.textContent = "💾 Зберегти зміни";
+          if (heading) heading.textContent = "Редагувати оголошення";
+          if (submitBtn) submitBtn.textContent = "Зберегти зміни";
           if (cancelBtn) cancelBtn.hidden = false;
           if (wrap) {
             wrap.hidden = false;
             wrap.scrollIntoView({ behavior: "smooth", block: "nearest" });
           }
-          if (toggleBoardBtn) toggleBoardBtn.textContent = "✕ Сховати форму";
+          if (toggleBoardBtn) toggleBoardBtn.textContent = "Сховати форму";
           return;
         }
 
@@ -1963,11 +1963,11 @@
             var wrapEl = qs("#board-form-wrap");
             if (wrapEl) wrapEl.hidden = true;
             resetBoardFormMode();
-            if (toggleBoardBtn) toggleBoardBtn.textContent = "➕ Подати оголошення";
+            if (toggleBoardBtn) toggleBoardBtn.textContent = "Подати оголошення";
           }
           saveBoardState();
           renderBoard();
-          showToast("🗑️ Оголошення видалено з дошки", "warn");
+          showToast("Оголошення видалено з дошки", "warn");
         }
       });
     }
@@ -2069,10 +2069,10 @@
         var wrap = qs("#board-form-wrap");
         if (wrap) wrap.hidden = true;
         resetBoardFormMode();
-        if (toggleBoardBtn) toggleBoardBtn.textContent = "➕ Подати оголошення";
+        if (toggleBoardBtn) toggleBoardBtn.textContent = "Подати оголошення";
         renderBoard();
         showToast(
-          wasEditingBoard ? "💾 Зміни в оголошенні збережено!" : "📌 Оголошення прикріплено на дошку!",
+          wasEditingBoard ? "Зміни в оголошенні збережено" : "Оголошення прикріплено на дошку",
           "ok"
         );
       });
@@ -2125,7 +2125,7 @@
         status.hidden = false;
         status.textContent =
           "📞 Дзвінок прийнято! Вася Гудман уже виїжджає до вас із пачкою бланків ЦНАП та алібі на всі випадки життя.";
-        showToast("⚖️ Вася Гудман прийняв виклик!", "ok");
+        showToast("Вася Гудман прийняв виклик", "ok");
       });
     }
 
@@ -2346,15 +2346,9 @@
 
     var headerEl = qs(".site-header");
     var scrollTopBtn = qs("#scroll-top-btn");
-    var scrollProgressBar = qs("#scroll-progress-bar");
     function handleWindowScroll() {
       var y = window.scrollY || window.pageYOffset || 0;
       if (headerEl) headerEl.classList.toggle("is-scrolled", y > 12);
-      if (scrollProgressBar) {
-        var docH = document.documentElement.scrollHeight - window.innerHeight;
-        var pct = docH > 0 ? Math.min(100, Math.max(0, (y / docH) * 100)) : 0;
-        scrollProgressBar.style.width = pct.toFixed(1) + "%";
-      }
       if (scrollTopBtn) {
         var showTop = y > 400;
         scrollTopBtn.classList.toggle("is-visible", showTop);
