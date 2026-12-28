@@ -101,13 +101,6 @@
     }, 3200);
   }
 
-  function closeMobileDrawer() {
-    var drawer = qs("#mobile-drawer");
-    var btn = qs("#mobile-menu-btn");
-    if (drawer) drawer.hidden = true;
-    if (btn) btn.setAttribute("aria-expanded", "false");
-  }
-
   var REVEAL_SELECTORS = [
     ".news-card",
     ".featured-news",
@@ -234,8 +227,6 @@
     if (document.activeElement && document.activeElement.closest(".dropdown-menu")) {
       document.activeElement.blur();
     }
-
-    closeMobileDrawer();
 
     if (window.location.hash !== "#" + target) {
       try {
@@ -2344,7 +2335,6 @@
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape") {
         closeAllModals();
-        closeMobileDrawer();
         return;
       }
       var lb = qs("#lightbox-modal");
@@ -2354,28 +2344,21 @@
       }
     });
 
-    var mobileMenuBtn = qs("#mobile-menu-btn");
-    var mobileDrawer = qs("#mobile-drawer");
-    if (mobileMenuBtn && mobileDrawer) {
-      mobileMenuBtn.addEventListener("click", function () {
-        var willOpen = mobileDrawer.hidden;
-        mobileDrawer.hidden = !willOpen;
-        mobileMenuBtn.setAttribute("aria-expanded", String(willOpen));
-      });
-    }
-
     var headerEl = qs(".site-header");
     var scrollTopBtn = qs("#scroll-top-btn");
+    var scrollProgressBar = qs("#scroll-progress-bar");
     function handleWindowScroll() {
       var y = window.scrollY || window.pageYOffset || 0;
       if (headerEl) headerEl.classList.toggle("is-scrolled", y > 12);
+      if (scrollProgressBar) {
+        var docH = document.documentElement.scrollHeight - window.innerHeight;
+        var pct = docH > 0 ? Math.min(100, Math.max(0, (y / docH) * 100)) : 0;
+        scrollProgressBar.style.width = pct.toFixed(1) + "%";
+      }
       if (scrollTopBtn) {
-        if (y > 400) {
-          scrollTopBtn.hidden = false;
-          scrollTopBtn.classList.add("is-visible");
-        } else {
-          scrollTopBtn.classList.remove("is-visible");
-        }
+        var showTop = y > 400;
+        scrollTopBtn.classList.toggle("is-visible", showTop);
+        scrollTopBtn.setAttribute("aria-hidden", String(!showTop));
       }
     }
     window.addEventListener("scroll", handleWindowScroll, { passive: true });

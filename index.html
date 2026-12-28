@@ -69,26 +69,9 @@
 
       <div class="header-actions">
         <button type="button" class="btn btn-goodman" data-open-goodman>⚖️ Вася Гудман</button>
-        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Відкрити меню навігації" aria-expanded="false" aria-controls="mobile-drawer">☰</button>
       </div>
     </div>
-
-    <nav class="mobile-drawer" id="mobile-drawer" aria-label="Мобільна навігація" hidden>
-      <a href="#home" data-nav-link="home">🏠 Головна</a>
-      <a href="#cnap" data-nav-link="cnap">🏛️ ЦНАП — Електронна черга</a>
-      <a href="#tck" data-nav-link="tck">🚐 ТЦК СП MonteGobbo</a>
-      <a href="#news" data-nav-link="news">📰 Вісник Васьківщини</a>
-      <a href="#residents" data-nav-link="residents">👥 Усі мешканці</a>
-      <a href="#board" data-nav-link="board">📌 Дошка оголошень</a>
-      <a href="#locations" data-nav-link="locations">🗺️ Усі локації</a>
-      <a href="#church" data-nav-link="church">⛪ Церква Матінки Божої</a>
-      <a href="#hotel" data-nav-link="hotel">🏨 Готель «HOTEL»</a>
-      <a href="#casino" data-nav-link="casino">🎰 Казино (-1 поверх)</a>
-      <a href="#station" data-nav-link="station">🚆 Вокзал Монтегоббо</a>
-      <a href="#cinema" data-nav-link="cinema">🎬 Кінотеатр</a>
-      <a href="#timeline" data-nav-link="timeline">📜 Літопис</a>
-      <button type="button" class="btn btn-goodman btn-block" data-open-goodman>⚖️ Вася Гудман</button>
-    </nav>
+    <div class="scroll-progress-bar" id="scroll-progress-bar" aria-hidden="true"></div>
   </header>
 
   <!-- BREAKING NEWS TICKER -->
@@ -1094,7 +1077,7 @@
   </div>
 
   <!-- SCROLL TO TOP & TOASTS -->
-  <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Повернутися вгору" title="Вгору" hidden>↑</button>
+  <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Повернутися вгору" title="Вгору" aria-hidden="true">↑</button>
   <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
 
   <script src="js/lore-data.js"></script>
