@@ -1,0 +1,10 @@
+# Local helpers, notes & temporary files
+tools/
+fix.txt
+TODO.md
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log

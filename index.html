@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MonteGobbo City Hub — Офіційний портал і Вісник міста</title>
+  <meta name="description" content="Офіційний RP-портал міста MonteGobbo: ЦНАП (тільки для Вась), ТЦК, Вісник Васьківщини, Дошка оголошень, Церква, Готель, Казино, Вокзал та Кінотеатр.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="ua-ribbon" aria-hidden="true"></div>
+    <div class="container header-inner">
+      <div class="header-left">
+        <button type="button" class="nav-back-btn" id="nav-back-btn" aria-label="Повернутися на попередню сторінку" title="На попередню сторінку" disabled>←</button>
+        <a href="#home" class="brand">
+          <span class="brand-heart">I ♥ MG</span>
+          <span class="brand-text">
+            <strong>MONTEGOBBO</strong>
+            <small>X: 2880 · Z: -4170 · МЕРІЯ ТА ВІСНИК</small>
+          </span>
+        </a>
+      </div>
+
+      <nav class="main-nav" aria-label="Головна навігація">
+        <div class="nav-dropdown" data-nav-group="cnap">
+          <a href="#cnap" class="nav-trigger" data-nav-link="cnap">ЦНАП <span class="caret">▾</span></a>
+          <div class="dropdown-menu">
+            <div class="dropdown-panel">
+              <a href="#cnap" data-nav-link="cnap">🏛️ Електронна черга</a>
+              <a href="#tck" data-nav-link="tck">🚐 ТЦК СП MonteGobbo</a>
+            </div>
+          </div>
+        </div>
+
+        <a href="#news" class="nav-link" data-nav-link="news">Вісник</a>
+
+        <div class="nav-dropdown" data-nav-group="residents">
+          <a href="#residents" class="nav-trigger" data-nav-link="residents">Реєстр <span class="caret">▾</span></a>
+          <div class="dropdown-menu">
+            <div class="dropdown-panel">
+              <a href="#residents" data-nav-link="residents">👥 Усі мешканці</a>
+              <a href="#board" data-nav-link="board">📌 Дошка оголошень</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-dropdown" data-nav-group="locations">
+          <a href="#locations" class="nav-trigger" data-nav-link="locations">Локації <span class="caret">▾</span></a>
+          <div class="dropdown-menu">
+            <div class="dropdown-panel">
+              <a href="#locations" data-nav-link="locations">🗺️ Усі локації</a>
+              <a href="#church" data-nav-link="church">⛪ Церква Матінки Божої</a>
+              <a href="#hotel" data-nav-link="hotel">🏨 Готель «HOTEL»</a>
+              <a href="#casino" data-nav-link="casino">🎰 Казино (-1 поверх)</a>
+              <a href="#station" data-nav-link="station">🚆 Вокзал Монтегоббо</a>
+            </div>
+          </div>
+        </div>
+
+        <a href="#cinema" class="nav-link" data-nav-link="cinema">Кінотеатр</a>
+        <a href="#timeline" class="nav-link" data-nav-link="timeline">Літопис</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-goodman" data-open-goodman>⚖️ Вася Гудман</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- BREAKING NEWS TICKER -->
+  <div class="ticker-bar" aria-label="Термінові міські оголошення">
+    <div class="ticker-label">ЕКСТРЕНЕ</div>
+    <div class="ticker-viewport">
+      <div class="ticker-track" id="ticker-track"></div>
+    </div>
+  </div>
+
+  <!-- MULTI-PAGE ROUTER CONTAINER -->
+  <main id="app-pages">
+    <!-- PAGE: HOME -->
+    <section class="page-view is-active" data-page="home" id="page-home">
+      <div class="hero">
+        <div class="hero-media">
+          <img src="assets/img/hero-panorama.jpg" alt="Панорама міста MonteGobbo з даху ферми" class="hero-bg-img">
+          <div class="hero-scrim"></div>
+        </div>
+
+        <div class="container hero-content">
+          <div class="hero-badge-row">
+            <span class="official-pill">🇺🇦 ОФІЦІЙНИЙ ПОРТАЛ ГРОМАДИ · З 2026 РОКУ</span>
+            <span class="coords-pill">Create Railways · Vinery · NeoForge 1.21.1</span>
+          </div>
+
+          <h1 class="hero-title">Ласкаво просимо до <span>MonteGobbo</span></h1>
+          <p class="hero-subtitle">
+            Той самий рай на землі
+          </p>
+
+          <div class="hero-cta">
+            <a href="#cnap" class="btn btn-primary">🏛️ Записатися в ЦНАП</a>
+            <a href="#board" class="btn btn-goodman">📌 Дошка оголошень</a>
+            <a href="#locations" class="btn btn-ghost">🗺️ Гід по локаціях</a>
+            <button type="button" class="btn btn-ghost" data-open-tomato>🍅 Оцінити мій вклад</button>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-tile">
+              <span class="stat-num">94%</span>
+              <span class="stat-label">Населення — Васі</span>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-num" id="hero-board-count">9</span>
+              <span class="stat-label">Активних оголошень на дошці</span>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-num" id="hero-syrnik-pct">13%</span>
+              <span class="stat-label">Максимальний прогрес Діми Сирніка</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section home-map-section" id="home-map-section">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">ІНТЕРАКТИВНА МАПА МІСТА · РЕЛЬЄФ З ВИСОТАМИ</span>
+              <h2>Карта MonteGobbo</h2>
+            </div>
+            <p class="section-note">Обирайте мітки на карті або у списку праворуч, щоб побачити точні координати (<code>X, Y, Z</code>) та перейти до потрібного розділу міста.</p>
+          </div>
+
+          <div class="map-toolbar">
+            <div class="filter-tabs" id="map-filters" role="tablist" aria-label="Фільтр локацій на карті">
+              <button type="button" class="filter-btn active" data-map-filter="all">Усі локації (13)</button>
+              <button type="button" class="filter-btn" data-map-filter="gov">Держустанови</button>
+              <button type="button" class="filter-btn" data-map-filter="city">Центр міста</button>
+              <button type="button" class="filter-btn" data-map-filter="rail">Залізниця</button>
+              <button type="button" class="filter-btn" data-map-filter="religion">Святині</button>
+              <button type="button" class="filter-btn" data-map-filter="entertainment">Розваги</button>
+            </div>
+            <label class="map-labels-toggle">
+              <input type="checkbox" id="map-labels-toggle" checked>
+              <span>Підписи на мапі</span>
+            </label>
+          </div>
+
+          <div class="city-map-layout">
+            <div class="city-map-stage">
+              <div class="city-map-viewport">
+                <img src="assets/img/map-montegobbo-relief.png" alt="Рельєфна карта MonteGobbo з висотами" class="city-map-img">
+                <div class="city-map-pins" id="city-map-pins"></div>
+                <div class="map-hud-compass" aria-hidden="true">N ↑</div>
+                <div class="map-hud-elevation" aria-hidden="true">Рельєф Y: 63–125 · Create Rails</div>
+                <button type="button" class="map-hud-zoom" data-open-img="assets/img/map-montegobbo-relief.png" data-img-title="Рельєфна карта MonteGobbo з висотами">🔍 Збільшити</button>
+              </div>
+            </div>
+
+            <aside class="city-map-sidebar" aria-label="Обрана локація на мапі">
+              <div class="city-map-detail" id="city-map-detail"></div>
+              <div class="city-map-list-head">Усі мітки на мапі</div>
+              <div class="city-map-list" id="city-map-list"></div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE: CNAP -->
+    <section class="page-view section cnap-section" data-page="cnap" id="page-cnap">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">МУНІЦИПАЛЬНА ДІДЖИТАЛІЗАЦІЯ</span>
+            <h2>Електронна черга в ЦНАП MonteGobbo</h2>
+          </div>
+          <p class="section-note">Автоматизована система приймає заявки виключно від <strong>Вась</strong>. Шукаєте питання щодо броні? Завітайте у <a href="#tck" class="inline-link">розділ ТЦК →</a></p>
+        </div>
+
+        <div class="cnap-card">
+          <div class="ua-ribbon" aria-hidden="true"></div>
+          <div class="cnap-grid">
+            <form id="cnap-form" class="cnap-form" novalidate>
+              <div class="form-row">
+                <label for="cnap-name">Ваше ім'я <span class="req">*</span></label>
+                <input
+                  type="text"
+                  id="cnap-name"
+                  name="name"
+                  placeholder="Наприклад: Вася"
+                  autocomplete="off"
+                  required
+                >
+                <div class="quick-chips" aria-label="Швидкий тест імен">
+                  <span>Спробувати:</span>
+                  <button type="button" class="chip-btn" data-fill-name="Вася">Вася</button>
+                  <button type="button" class="chip-btn" data-fill-name="Олег">Олег</button>
+                  <button type="button" class="chip-btn" data-fill-name="Чєлавек Паук">Чєлавек Паук</button>
+                  <button type="button" class="chip-btn" data-fill-name="Діма Сирнік">Діма Сирнік</button>
+                  <button type="button" class="chip-btn" data-fill-name="Вася Саламанка">Вася Саламанка</button>
+                  <button type="button" class="chip-btn" data-fill-name="Груба Жінка">Груба Жінка</button>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <label for="cnap-service">Оберіть послугу</label>
+                <select id="cnap-service" name="service"></select>
+              </div>
+
+              <div class="form-row">
+                <label for="cnap-note">Коментар до звернення (необов'язково)</label>
+                <textarea id="cnap-note" rows="2" placeholder="Наприклад: алмази пропали зі скрині біля годинника..."></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-block">Подати заявку в чергу</button>
+            </form>
+
+            <div id="cnap-result" class="cnap-result" aria-live="polite">
+              <div class="cnap-placeholder">
+                <div class="placeholder-seal">ЦНАП<br>MG</div>
+                <h3>Термінал перевірки особи</h3>
+                <p>Введіть ім'я ліворуч та натисніть «Подати заявку в чергу», щоб отримати електронний талон.</p>
+                <ul>
+                  <li>✅ <strong>Вася / Vasya</strong> — миттєва видача талона</li>
+                  <li>⭐ <strong>Бомж Вася / Вася Гудман</strong> — спецобслуговування</li>
+                  <li>❌ <strong>Будь-яке інше ім'я</strong> — системна Помилка 403</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="subpage-gallery-row">
+          <figure class="subpage-gallery-card">
+            <img src="assets/img/cnap-ext.jpg" alt="Фасад ЦНАП MonteGobbo" loading="lazy" data-open-img="assets/img/cnap-ext.jpg" data-img-title="Фасад ЦНАП MonteGobbo">
+            <figcaption>Фасад ЦНАП MonteGobbo</figcaption>
+          </figure>
+          <figure class="subpage-gallery-card">
+            <img src="assets/img/cnap-counter.jpg" alt="Вікна прийому громадян ЦНАП" loading="lazy" data-open-img="assets/img/cnap-counter.jpg" data-img-title="Вікна прийому громадян">
+            <figcaption>Вікна прийому громадян</figcaption>
+          </figure>
+          <figure class="subpage-gallery-card">
+            <img src="assets/img/cnap-map-hall.jpg" alt="Зал великої карти міста в ЦНАП" loading="lazy" data-open-img="assets/img/cnap-map-hall.jpg" data-img-title="Зал великої карти міста">
+            <figcaption>Зал великої карти міста</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE: TCK -->
+    <section class="page-view section tck-section" data-page="tck" id="page-tck">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">ДЕПАРТАМЕНТ ВІЙСЬКОВОГО ОБЛІКУ • ПІДРОЗДІЛ ЦНАП</span>
+            <h2>ТЦК СП MonteGobbo</h2>
+          </div>
+          <p class="section-note">Офіційний портал ТЦК СП MonteGobbo. Усі безіменні селяни підлягають негайній бусифікації.</p>
+        </div>
+
+        <div class="subpage-hero-grid">
+          <div class="subpage-media-stack">
+            <img src="assets/img/tck-bus.jpg" alt="Залізничний транспорт ТЦК у Крижаних Шпилях" class="showcase-img" data-open-img="assets/img/tck-bus.jpg" data-img-title="Спецрейс ТЦК на коліях Крижаних Шпилів">
+            <div class="subpage-caption-card">
+              <strong>Пам'ятка громадянина</strong>
+              <p>Якщо ви почули свисток Create серед снігів, перевірте, чи маєте чинну довідку «Я — Вася» з вікна №2 ЦНАПу. За її відсутності вас можуть посадити у вагон до найближчого територіального центру.</p>
+            </div>
+          </div>
+
+          <div class="subpage-panel">
+            <span class="tag-badge tag-warn">ОПЕРАТИВНА ПЕРЕВІРКА</span>
+            <h3>Перевірити бронь</h3>
+            <p class="panel-lead">Введіть своє ім'я, щоб дізнатися ваш статус на випадок зустрічі з патрулем.</p>
+
+            <form id="tck-form" class="compact-form">
+              <div class="form-row">
+                <label for="tck-name">Ім'я або позивний</label>
+                <input type="text" id="tck-name" placeholder="Наприклад: Вася, Петро або Володя" required>
+                <div class="quick-chips" aria-label="Швидкий тест імен для ТЦК СП">
+                  <span>Спробувати:</span>
+                  <button type="button" class="chip-btn" data-tck-fill="Вася">Вася</button>
+                  <button type="button" class="chip-btn" data-tck-fill="Вова">Вова</button>
+                  <button type="button" class="chip-btn" data-tck-fill="sovaHays">sovaHays</button>
+                  <button type="button" class="chip-btn" data-tck-fill="Baydezer">Baydezer</button>
+                  <button type="button" class="chip-btn" data-tck-fill="Діма Сирнік">Діма Сирнік</button>
+                  <button type="button" class="chip-btn" data-tck-fill="Луїджі">Луїджі</button>
+                  <button type="button" class="chip-btn" data-tck-fill="Чєлавек Паук">Чєлавек Паук</button>
+                  <button type="button" class="chip-btn" data-tck-fill="Груба Жінка">Груба Жінка</button>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">Перевірити статус у базі ТЦК СП</button>
+            </form>
+
+            <div id="tck-result" class="subpage-result" hidden></div>
+          </div>
+        </div>
+
+        <div class="subpage-block">
+          <div class="block-header">
+            <h3>Офіційні категорії бронювання та імунітету</h3>
+            <a href="#cnap" class="link-btn">← Оформити довідку Васі в ЦНАП</a>
+          </div>
+          <div id="tck-rules-grid" class="tck-raids-grid"></div>
+        </div>
+
+        <div class="subpage-block">
+          <div class="block-header">
+            <h3>📢 Агітаційні плакати ТЦК СП MonteGobbo</h3>
+            <span class="section-note" style="margin:0;">Натисніть на будь-який плакат, щоб відкрити його у повному розмірі.</span>
+          </div>
+          <div id="tck-posters-grid" class="tck-posters-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE: NEWS -->
+    <section class="page-view section news-section" data-page="news" id="page-news">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">ЩОДЕННА ПРЕСА MONTEGOBBO</span>
+            <h2>Вісник Васьківщини</h2>
+          </div>
+          <p class="section-note">Оперативні розслідування, інциденти на коліях, світські плітки та реклама місцевого бізнесу.</p>
+
+        </div>
+
+        <div class="news-layout">
+          <div class="news-main">
+            <div id="featured-news-slot"></div>
+            <div id="news-grid" class="news-grid"></div>
+
+            <!-- DIMA SYRNIK TRACKER -->
+            <div class="syrnik-tracker" id="syrnik-tracker">
+              <div class="syrnik-head">
+                <div>
+                  <span class="tag-badge tag-warn">МОНІТОРИНГ БУДІВНИЦТВА</span>
+                  <h3>Трекер будівництва Діми Сирніка</h3>
+                </div>
+                <div class="syrnik-percent" id="syrnik-pct-display">13%</div>
+              </div>
+
+              <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="13" id="syrnik-progressbar">
+                <div class="progress-fill" id="syrnik-progress-fill" style="width: 13%"></div>
+              </div>
+
+              <p class="syrnik-excuse" id="syrnik-excuse">
+                💬 Актуальна відмазка: «Порахував блоки: не вистачає рівно 13%, тому залишив усе на 13%.»
+              </p>
+
+              <div class="syrnik-builds" id="syrnik-builds"></div>
+
+              <div class="syrnik-actions">
+                <button type="button" class="btn btn-primary" id="help-syrnik-btn">🔨 Допомогти Дімі достроїти</button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="news-sidebar" aria-label="Реклама і табло вокзалу">
+            <div class="ad-card ad-goodman">
+              <div class="ad-ribbon">АДВОКАТ РОКУ</div>
+              <h3>Проблеми з законом?! Дзвони Васі Гудману!</h3>
+              <img src="assets/img/goodman-billboard.jpg" alt="Білборд адвоката Васі Гудмана у MonteGobbo" loading="lazy">
+              <p>Вибухнув автодом? ЦНАП видав 403? Зникли алмази, а Павук дивиться у двері? Я доведу, що це була гравітаційна аномалія!</p>
+              <button type="button" class="btn btn-goodman btn-block" data-open-goodman>📞 Відкрити візитівку (0-800-VASYA)</button>
+            </div>
+
+            <div class="train-board">
+              <div class="train-board-head">
+                <span>🚆 УЗ</span>
+                <a href="#station" class="live-dot-link">КВИТКИ →</a>
+              </div>
+              <div class="train-rows" id="train-board-rows"></div>
+            </div>
+
+            <div class="ad-card ad-shop">
+              <span class="tag-badge">ЛОКАЛЬНИЙ РІТЕЙЛ</span>
+              <h4>🧥 ECONOM CLAS</h4>
+              <p>Щосереди завіз уживаної діамантової броні, капелюхів та меду! Питайте касира Васю на набережній </p>
+              <button type="button" class="link-btn" data-open-loc="loc-econom">Дивитись вітрину →</button>
+            </div>
+
+            <div class="ad-card ad-clickbait">
+              <span class="tag-badge tag-danger">ШОК-КОНТЕНТ</span>
+              <h4>Цей ангельський голосок вигнали з «Україна має талант»…</h4>
+              <p>А якщо мазати цим коліна двічі на тиждень — суглоби не болітимуть! Дієвий спосіб, потрібно всього лиш…</p>
+              <button type="button" class="link-btn" data-play-video="XZPI-kM_syk">▶ Дивитись розслідування</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE: RESIDENTS -->
+    <section class="page-view section residents-section" data-page="residents" id="page-residents">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">ПЕРЕПИС НАСЕЛЕННЯ MONTEGOBBO</span>
+            <h2>Реєстр мешканців</h2>
+          </div>
+          <div class="section-head-right">
+            <p class="section-note">Офіційна картотека ключових фігурантів сервера.</p>
+            <a href="#board" class="btn btn-primary">📌 Відкрити дошку оголошень</a>
+          </div>
+        </div>
+
+        <div class="demo-meter" aria-label="Демографічна пропорція">
+          <div class="demo-bar">
+            <div class="demo-vasya" style="width: 94%">94% ВАСІ</div>
+            <div class="demo-exc" style="width: 6%">6%</div>
+          </div>
+          <div class="demo-legend">
+            <span>🔵 <strong>94%</strong> — Офіційні Васі</span>
+            <span>🟡 <strong>6%</strong> — Засновники та захищені винятки</span>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-tabs" id="resident-filters" role="tablist" aria-label="Фільтр мешканців">
+            <button type="button" class="filter-btn active" data-res-filter="all">Усі (14)</button>
+            <button type="button" class="filter-btn" data-res-filter="founders">Засновники</button>
+            <button type="button" class="filter-btn" data-res-filter="exceptions">Винятки (НЕ Васі)</button>
+            <button type="button" class="filter-btn" data-res-filter="vasyas">Легендарні Васі</button>
+          </div>
+          <input type="search" id="resident-search" class="search-input" placeholder="Пошук по імені чи ролі..." aria-label="Пошук по реєстру мешканців">
+        </div>
+
+        <div id="residents-grid" class="residents-grid"></div>
+      </div>
+    </section>
+
+    <!-- PAGE: BOARD (ДОШКА ОГОЛОШЕНЬ) -->
+    <section class="page-view section board-section" data-page="board" id="page-board">
+      <div class="container">
+        <div class="board-banner">
+          <div>
+            <span class="eyebrow eyebrow-gold">МІСЬКА ДОШКА ОГОЛОШЕНЬ • ПІДРОЗДІЛ РЕЄСТРУ</span>
+            <h2>📌 Дошка оголошень MonteGobbo</h2>
+            <p>Купівля-продаж, послуги, оголошення мешканців, пошук робітників та міські події.</p>
+          </div>
+          <div class="wanted-stats-box board-stats-single">
+            <div><strong id="board-total-count">9</strong><span>Активних оголошень</span></div>
+          </div>
+        </div>
+
+        <div class="board-toolbar">
+          <div class="filter-tabs" id="board-filters" role="tablist" aria-label="Фільтр оголошень">
+            <button type="button" class="filter-btn active" data-board-filter="all">Усі</button>
+            <button type="button" class="filter-btn" data-board-filter="services">Послуги</button>
+            <button type="button" class="filter-btn" data-board-filter="market">Купівля / Продаж</button>
+            <button type="button" class="filter-btn" data-board-filter="events">Події</button>
+            <button type="button" class="filter-btn" data-board-filter="urgent">Терміново</button>
+          </div>
+          <button type="button" class="btn btn-primary" id="toggle-board-form-btn">➕ Подати оголошення</button>
+        </div>
+
+        <div class="board-form-card" id="board-form-wrap" hidden>
+          <h3 id="board-form-heading">📝 Нове оголошення на дошку міста</h3>
+          <form id="board-form" class="board-form">
+            <div class="board-form-row">
+              <div class="form-row">
+                <label for="board-title">Заголовок <span class="req">*</span></label>
+                <input type="text" id="board-title" placeholder="Наприклад: Куплю 2 стаки рейок Create" required>
+              </div>
+              <div class="form-row">
+                <label for="board-category">Категорія</label>
+                <select id="board-category">
+                  <option value="services">Послуги</option>
+                  <option value="market">Купівля / Продаж</option>
+                  <option value="events">Події</option>
+                  <option value="urgent">Терміново</option>
+                </select>
+              </div>
+            </div>
+            <div class="board-form-row">
+              <div class="form-row">
+                <label for="board-author">Ваше ім'я</label>
+                <input type="text" id="board-author" placeholder="Наприклад: Вася">
+              </div>
+              <div class="form-row">
+                <label for="board-contact">Ціна або локація / контакт</label>
+                <input type="text" id="board-contact" placeholder="Наприклад: 10 💎 · Вокзал Параньки">
+              </div>
+            </div>
+            <div class="form-row">
+              <label for="board-text">Текст оголошення <span class="req">*</span></label>
+              <textarea id="board-text" rows="2" placeholder="Опишіть деталі вашої пропозиції або оголошення..." required></textarea>
+            </div>
+            <div class="board-form-actions">
+              <button type="submit" class="btn btn-goodman" id="board-submit-btn">📌 Прикріпити на дошку</button>
+              <button type="button" class="btn btn-ghost-dark" id="cancel-board-edit-btn" hidden>Скасувати</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="board-grid" class="board-grid"></div>
+      </div>
+    </section>
+
+    <!-- PAGE: LOCATIONS -->
+    <section class="page-view section locations-section" data-page="locations" id="page-locations">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">ТУРИСТИЧНИЙ ПУТІВНИК</span>
+            <h2>Гід по локаціях MonteGobbo</h2>
+          </div>
+          <p class="section-note">Оберіть окрему сторінку головних споруд нижче або натисніть на будь-яку листівку, щоб відкрити скріншот у повному розмірі.</p>
+        </div>
+
+        <div class="featured-subpages-row">
+          <a href="#church" class="subpage-pill-card">
+            <span>⛪</span>
+            <div>
+              <strong>Церква Матінки Божої</strong>
+              <small>Історія, розклад та поставити свічку →</small>
+            </div>
+          </a>
+          <a href="#hotel" class="subpage-pill-card">
+            <span>🏨</span>
+            <div>
+              <strong>Готель «HOTEL»</strong>
+              <small>Номери, сніданок і бронювання →</small>
+            </div>
+          </a>
+          <a href="#casino" class="subpage-pill-card">
+            <span>🎰</span>
+            <div>
+              <strong>Казино (-1 поверх)</strong>
+              <small>Блекджек, слоти, більярд і 3D-шахи →</small>
+            </div>
+          </a>
+          <a href="#station" class="subpage-pill-card">
+            <span>🚆</span>
+            <div>
+              <strong>Вокзал Параньки</strong>
+              <small>Розклад поїздів та покупка квитка →</small>
+            </div>
+          </a>
+        </div>
+
+        <div class="filter-tabs" id="location-filters" role="tablist" aria-label="Категорії локацій">
+          <button type="button" class="filter-btn active" data-loc-filter="all">Усі локації</button>
+          <button type="button" class="filter-btn" data-loc-filter="center">Центр і місто</button>
+          <button type="button" class="filter-btn" data-loc-filter="rail">Залізниця</button>
+          <button type="button" class="filter-btn" data-loc-filter="entertainment">Казино й бізнес</button>
+        </div>
+
+        <div id="locations-grid" class="locations-grid"></div>
+      </div>
+    </section>
+
+    <!-- PAGE: CHURCH -->
+    <section class="page-view section subpage-section" data-page="church" id="page-church">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">ДУХОВНИЙ ЦЕНТР MONTEGOBBO • ТРАВЕНЬ 2026</span>
+            <h2>⛪ Церква Матінки Божої</h2>
+          </div>
+          <p class="section-note">Історична споруда, перша будівля міста.</p>
+        </div>
+
+        <div class="subpage-hero-grid">
+          <div class="church-gallery">
+            <img src="assets/img/chapel-ext.jpg" alt="Фасад Церкви Матінки Божої" class="showcase-img" data-open-img="assets/img/chapel-ext.jpg" data-img-title="Церква Матінки Божої та ланцюги Create">
+            <div class="church-mini-row">
+              <img src="assets/img/chapel-pope.jpg" alt="Отець sovaHays у Папській митрі" data-open-img="assets/img/chapel-pope.jpg" data-img-title="sovaHays за кафедрою у Папській митрі">
+              <img src="assets/img/chapel-interior.jpg" alt="Інтер'єр Церкви Матінки Божої та фрески під куполом" data-open-img="assets/img/chapel-interior.jpg" data-img-title="Інтер'єр Церкви Матінки Божої та фрески під куполом">
+              <img src="assets/img/founders-jump.jpg" alt="Засновники біля каплиці" data-open-img="assets/img/founders-jump.jpg" data-img-title="Перші дні сервера біля каплиці">
+            </div>
+          </div>
+
+          <div class="subpage-panel">
+            <span class="tag-badge">ІНТЕРАКТИВНА КАПЛИЦЯ</span>
+            <h3>🕯️ Поставити свічку в церкві</h3>
+            <p class="panel-lead">Оберіть намір та підтримайте душевний спокій громади. Лічильник благословень: <strong id="candle-count">47</strong> 🕯️</p>
+
+            <form id="candle-form" class="compact-form">
+              <div class="form-row">
+                <label for="candle-intent">За що ставимо свічку?</label>
+                <select id="candle-intent">
+                  <option value="syrnik">Щоб Діма Сирнік нарешті достроїв свої будівлі</option>
+                  <option value="stolen">За повернення вкрадених речей</option>
+                  <option value="health">За здоров'я</option>
+                  <option value="repose">За упокій</option>
+                  <option value="casino">За удачу в казино</option>
+                  <option value="ukraine">За Україну</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">🕯️ Запалити свічку</button>
+            </form>
+
+            <div id="candle-result" class="subpage-result" hidden></div>
+
+            <div class="church-schedule-box">
+              <h4>Розклад служб отця sovaHays</h4>
+              <div id="church-schedule-list" class="schedule-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE: HOTEL -->
+    <section class="page-view section subpage-section" data-page="hotel" id="page-hotel">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">ГОСТИННІСТЬ КРИЖАНИХ ШПИЛІВ • 5 ЗІРОК (НАМАЛЬОВАНИХ)</span>
+            <h2>🏨 Готель «HOTEL»</h2>
+          </div>
+          <p class="section-note">Кремово-червона багатоповерхівка за два кроки від Казино, 3D-шахів і залізничної петлі. Сніданок голубцями входить у вартість.</p>
+        </div>
+
+        <div class="subpage-hero-grid">
+          <div class="subpage-media-stack">
+            <img src="assets/img/hotel.jpg" alt="Фасад готелю HOTEL у MonteGobbo" class="showcase-img" data-open-img="assets/img/hotel.jpg" data-img-title="Готель «HOTEL» у районі Крижаних Шпилів">
+            <div class="hotel-mini-row">
+              <img src="assets/img/hotel-lobby.jpg" alt="Рецепшн Готелю HOTEL" data-open-img="assets/img/hotel-lobby.jpg" data-img-title="Рецепшн Готелю «HOTEL»">
+              <img src="assets/img/hotel-restaurant.jpg" alt="Ресторан та банкетна зала Готелю HOTEL" data-open-img="assets/img/hotel-restaurant.jpg" data-img-title="Ресторан та банкетна зала Готелю">
+            </div>
+            <div id="hotel-rooms-grid" class="hotel-rooms-grid"></div>
+          </div>
+
+          <div class="subpage-panel">
+            <span class="tag-badge">РЕЦЕПШН 24/7</span>
+            <h3>🛎️ Забронювати номер</h3>
+            <p class="panel-lead">При заселенні адміністратор Вася попросить вас не виносити алмазні меблі й не пускати Чєлавека Паука на стелю.</p>
+
+            <form id="hotel-form" class="compact-form">
+              <div class="form-row">
+                <label for="hotel-guest">Ім'я гостя</label>
+                <input type="text" id="hotel-guest" placeholder="Наприклад: Вася" required>
+              </div>
+              <div class="form-row">
+                <label for="hotel-room">Категорія номера</label>
+                <select id="hotel-room"></select>
+              </div>
+              <div class="form-row">
+                <label for="hotel-nights">Кількість ігрових ночей</label>
+                <input type="number" id="hotel-nights" min="1" max="30" value="3">
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">Оформити бронь у «HOTEL»</button>
+            </form>
+
+            <div id="hotel-result" class="subpage-result" hidden></div>
+          </div>
+        </div>
+
+        <div class="hotel-casino-strip">
+          <div>
+            <span class="eyebrow eyebrow-gold">ЕЛІТНИЙ ПІДЗЕМНИЙ КЛУБ • -1 ПОВЕРХ</span>
+            <h3>Шукаєте азарту після голубців?</h3>
+            <p>Спустіться ліфтом або сходами на -1 поверх готелю «HOTEL» — на вас чекають Блекджек 21 із круп'є Васею, слоти JACKPOT, більярд і зал гігантських 3D-шахів.</p>
+          </div>
+          <a href="#casino" class="btn btn-goodman">🎰 Спуститися в Казино (-1 поверх) →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE: CASINO -->
+    <section class="page-view section subpage-section casino-section" data-page="casino" id="page-casino">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow eyebrow-gold">ПІДЗЕМНИЙ КЛУБ • -1 ПОВЕРХ ГОТЕЛЮ «HOTEL»</span>
+            <h2>🎰 Казино MonteGobbo</h2>
+          </div>
+          <p class="section-note">Атмосферний гральний клуб під самим готелем «HOTEL». Бажаєте відпочити нагорі? <a href="#hotel" class="inline-link inline-link-gold">Повернутися в Готель →</a></p>
+        </div>
+
+        <div class="subpage-hero-grid">
+          <div class="casino-gallery">
+            <img src="assets/img/casino-entrance.jpg" alt="Вхід та рецепшн Казино MonteGobbo на -1 поверсі готелю" class="showcase-img" data-open-img="assets/img/casino-entrance.jpg" data-img-title="Вхід у Казино MonteGobbo (-1 поверх Готелю)">
+            <div class="casino-mini-grid">
+              <img src="assets/img/casino-hall.jpg" alt="Зала Казино: колесо фортуни, слоти і столи" data-open-img="assets/img/casino-hall.jpg" data-img-title="Головна зала Казино (-1 поверх)">
+              <img src="assets/img/casino-bar.jpg" alt="Бар і лаунж Казино" data-open-img="assets/img/casino-bar.jpg" data-img-title="VIP-бар та лаунж-зона Казино">
+              <img src="assets/img/casino-pool.jpg" alt="Більярд і слоти JACKPOT" data-open-img="assets/img/casino-pool.jpg" data-img-title="Більярд та автомати JACKPOT">
+              <img src="assets/img/casino-blackjack.jpg" alt="Блекджек 21 з круп'є Васею" data-open-img="assets/img/casino-blackjack.jpg" data-img-title="Стіл Блекджеку 21 із дилером Васею">
+            </div>
+          </div>
+
+          <div class="subpage-panel casino-panel">
+            <span class="tag-badge tag-casino">ТІЛЬКИ ВЖИВУ НА СЕРВЕРІ • -1 ПОВЕРХ</span>
+            <h3>🎩 Правила входу та столи</h3>
+            <p class="panel-lead">Онлайн-ставки тут недоступні — уся справжня гра відбувається виключно вживу за підземними столами на сервері.</p>
+
+            <ul class="casino-rules-list">
+              <li><strong>📍 Локація:</strong> -1 поверх Готелю «HOTEL» у районі Параньки (спуск сходами біля рецепції).</li>
+              <li><strong>🃏 Живі столи:</strong> Блекджек 21 із круп'є Васею, більярд, автомати JACKPOT, колесо фортуни та зал 3D-шахів.</li>
+              <li><strong>💎 Обмін фішок:</strong> Проводиться лише на місці на касі рецепції -1 поверху за готівкові смарагди.</li>
+              <li><strong>🎩 Дрес-код:</strong> Бажаний діловий костюм або циліндр (Чєлавек Паук заходить без кредиту).</li>
+              <li><strong>🕰️ Графік:</strong> Щовечора після шахти та залізничних змін, до першої ночі.</li>
+            </ul>
+
+            <div class="casino-info-actions">
+              <a href="#hotel" class="btn btn-goodman btn-block">🏨 Перейти до Готелю «HOTEL»</a>
+              <a href="#home" class="btn btn-ghost btn-block">🗺️ Показати на карті міста</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="subpage-block">
+          <h3>Зони та столи Казино (-1 поверх)</h3>
+          <div id="casino-zones-grid" class="station-lines-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE: STATION -->
+    <section class="page-view section subpage-section" data-page="station" id="page-station">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">MONTEGOBBO RAILWAYS • МЕРЕЖА CREATE</span>
+            <h2>🚆 Вокзал Монтегоббо та залізниця</h2>
+          </div>
+          <p class="section-note">Головний транспортний вузол на вул. В. Великого, 9: кільцеві маршрути Create, поїзд «67» та робочий потяг «Гурен Лаган».</p>
+        </div>
+
+        <div class="station-top-grid">
+          <div class="train-board train-board-large">
+            <div class="train-board-head">
+              <span>🚆 ТАБЛО ВІДПРАВЛЕНЬ (CREATE RAILWAYS)</span>
+              <span class="live-dot">LIVE</span>
+            </div>
+            <div class="train-rows" id="station-board-rows"></div>
+          </div>
+
+          <div class="subpage-panel">
+            <span class="tag-badge">КАСА ВОКЗАЛУ</span>
+            <h3>🎫 Купити квиток на потяг Create</h3>
+            <p class="panel-lead">Оберіть кільцевий маршрут, тип вагона та отримайте залізничний квиток Create Railways.</p>
+
+            <form id="ticket-form" class="compact-form">
+              <div class="form-row">
+                <label for="ticket-passenger">Пасажир</label>
+                <input type="text" id="ticket-passenger" placeholder="Наприклад: Вася" required>
+              </div>
+              <div class="form-row">
+                <label for="ticket-route">Напрямок</label>
+                <select id="ticket-route"></select>
+              </div>
+              <div class="form-row">
+                <label for="ticket-class">Тип вагона</label>
+                <select id="ticket-class">
+                  <option value="Люкс із червоними кріслами та видом на сакури">Люкс із червоними кріслами та видом на сакури</option>
+                  <option value="Плацкарт Create (поруч із мідним котлом)">Плацкарт Create (поруч із мідним котлом)</option>
+                  <option value="Робочий вагон потяга «Гурен Лаган»">Робочий вагон потяга «Гурен Лаган»</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">Видрукувати залізничний квиток</button>
+            </form>
+
+            <div id="ticket-result" class="subpage-result" hidden></div>
+          </div>
+        </div>
+
+        <div class="station-map-strip">
+          <div class="station-map-info">
+            <span class="eyebrow">СХЕМА ЗАЛІЗНИЦІ • CREATE RAILWAYS</span>
+            <h3>Три кільцеві маршрути округу</h3>
+            <p>Головна колія з'єднує <strong>Параньки (Монтегоббо)</strong>, <strong>Козятин</strong>, <strong>Жмеринку</strong> та <strong>Шахту Надія</strong>, а південна петля продовжується через <strong>Нобель</strong> і <strong>ст. Задолина</strong>. Гілка до станції <strong>Алькатрас</strong> зараз на етапі будівництва.</p>
+          </div>
+          <div class="station-map-thumb">
+            <img src="assets/img/map-region.png" alt="Регіональна схема колій Create та станцій" loading="lazy" data-open-img="assets/img/map-region.png" data-img-title="Регіональна схема залізниці Create навколо MonteGobbo">
+          </div>
+        </div>
+
+        <div class="subpage-block">
+          <h3>Гілки та інфраструктура вокзалу</h3>
+          <div id="station-lines-grid" class="station-lines-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE: CINEMA -->
+    <section class="page-view section cinema-section" data-page="cinema" id="page-cinema">
+      <div class="container">
+        <div class="cinema-hero-banner">
+          <img src="assets/img/cinema-hall.jpg" alt="Кінотеатр MonteGobbo з червоними кріслами" loading="lazy">
+          <div class="cinema-hero-overlay">
+            <span class="eyebrow eyebrow-gold">BAYDEZER STUDIOS • ВЕЧІРНІЙ СЕАНС</span>
+            <h2>Кінотеатр MonteGobbo</h2>
+            <p>Зала на червоних кріслах уже заповнена: у першому ряду сидить Ісус, позаду — Макото, селянин Вася та груба жінка. Сідайте зручніше й вмикайте канонічні шедеври.</p>
+            <div style="margin-top: 14px;">
+              <button type="button" class="btn btn-ghost" data-open-img="assets/img/cinema-lobby.jpg" data-img-title="Каса Кінотеатру MonteGobbo та бар із попкорном">📸 Подивитись касу та попкорн</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="cinema-now-showing">
+          <div class="cinema-strip-head">
+            <div>
+              <span class="eyebrow eyebrow-gold">ЗАРАЗ У ПРОКАТІ</span>
+              <h3>🎟️ Афіша сеансів</h3>
+            </div>
+            <span class="cinema-strip-note">Натисніть на постер, щоб переглянути афішу та опис фільму</span>
+          </div>
+          <div id="cinema-posters-grid" class="cinema-posters-grid"></div>
+        </div>
+
+        <div id="videos-grid" class="videos-grid"></div>
+      </div>
+    </section>
+
+    <!-- PAGE: TIMELINE -->
+    <section class="page-view section cinema-section timeline-page" data-page="timeline" id="page-timeline">
+      <div class="container">
+        <div class="timeline-head">
+          <span class="eyebrow eyebrow-gold">ХРОНІКА СЕРВЕРА • ТРАВЕНЬ — ЛИСТОПАД 2026</span>
+          <h2>📜 Літопис епох MonteGobbo</h2>
+          <p class="timeline-lead">Повна історія розбудови нашого світу: від першого човна під дощем і Церкви Матінки Божої до мережі залізниці Create, інциденту з автодомом RV, змови Чєлавека Паука та Казино.</p>
+        </div>
+
+        <div id="timeline-track" class="timeline-track timeline-page-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="sponsors-box">
+        <div class="sponsors-info">
+          <span class="eyebrow eyebrow-gold">MONTEGOBBO • 2026</span>
+          <h3>Теплі вечори на лавочці MonteGobbo</h3>
+          <p>Офіційний портал нашого міста MonteGobbo: новини, локації, залізниця Create та улюблені міські історії в одному місці.</p>
+          <div class="footer-nav-links">
+            <a href="#home">🏠 Головна</a>
+            <a href="#cnap">🏛️ ЦНАП</a>
+            <a href="#board">📌 Оголошення</a>
+            <a href="#station">🚆 Вокзал</a>
+            <a href="#casino">🎰 Казино</a>
+            <a href="#cinema">🎬 Кінотеатр</a>
+          </div>
+          <div class="footer-cta-row">
+            <button type="button" class="btn btn-tomato" data-open-tomato>🍅 Оцінити мій вклад у MonteGobbo</button>
+            <button type="button" class="btn btn-eggs" data-open-eggs>🥚 Список пасхалок</button>
+            <button type="button" class="btn btn-ghost-dark" data-open-img="assets/img/sponsors-banner.png" data-img-title="Компанія MonteGobbo на лавочці">📸 Збільшити фото компанії</button>
+          </div>
+        </div>
+        <div class="sponsors-thumb">
+          <img src="assets/img/sponsors-banner.png" alt="Друзі та Бомж Вася на лавочці MonteGobbo" loading="lazy" data-open-img="assets/img/sponsors-banner.png" data-img-title="Теплі вечори на лавочці MonteGobbo">
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Мерія міста MonteGobbo · Скріншоти та лор: sovaHays &amp; Baydezer</span>
+        <span>Закон №1: «Усі є Васями, крім списку обраних»</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING BOTTOM-LEFT POPUP AD (VASYA GOODMAN / DIMA SYRNIK) -->
+  <aside class="popup-ad" id="popup-ad" hidden aria-live="polite">
+    <button type="button" class="popup-ad-close" id="popup-ad-close" aria-label="Закрити рекламу">✕</button>
+    <div class="popup-ad-badge" id="popup-ad-badge"></div>
+    <div class="popup-ad-body">
+      <img id="popup-ad-img" src="" alt="">
+      <div>
+        <h4 id="popup-ad-title"></h4>
+        <p id="popup-ad-text"></p>
+      </div>
+    </div>
+    <button type="button" class="btn btn-block" id="popup-ad-cta"></button>
+    <button type="button" class="popup-ad-mute" id="popup-ad-mute">Не показувати більше</button>
+  </aside>
+
+  <!-- MODAL: VASYA GOODMAN -->
+  <div class="modal" id="goodman-modal" role="dialog" aria-modal="true" aria-labelledby="goodman-title" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-dialog modal-goodman">
+      <button type="button" class="modal-close" data-close-modal aria-label="Закрити">✕</button>
+      <div class="goodman-header">
+        <span class="goodman-tag">КРАЩЕ ДЗВОНІТЬ ВАСІ! • ЛІЦЕНЗІЯ №001-MG</span>
+        <h2 id="goodman-title">Адвокат Вася Гудман</h2>
+        <p>«Неважливо, що ви підірвали чи скільки алмазів знайшли у вашій скрині — довірте справу професіоналу!»</p>
+      </div>
+      <div class="goodman-gallery goodman-gallery-3">
+        <figure>
+          <img src="assets/img/goodman-portrait.jpg" alt="Адвокат Вася Гудман особисто на консультації" data-open-img="assets/img/goodman-portrait.jpg" data-img-title="Вася Гудман — головний адвокат MonteGobbo">
+          <figcaption>Вася Гудман — головний адвокат MonteGobbo</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/goodman-office.jpg" alt="Новий кабінет Васі Гудмана зі смугастими стінами та вентилятором" data-open-img="assets/img/goodman-office.jpg" data-img-title="Новий кабінет прийому клієнтів">
+          <figcaption>Новий кабінет прийому клієнтів</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/goodman-billboard.jpg" alt="Рекламний білборд Васі Гудмана у MonteGobbo" data-open-img="assets/img/goodman-billboard.jpg" data-img-title="Офіційний білборд у місті">
+          <figcaption>Офіційний білборд у місті</figcaption>
+        </figure>
+      </div>
+      <div class="goodman-services">
+        <div class="goodman-pill">✓ Захист у справах грифу та алмазів</div>
+        <div class="goodman-pill">✓ Представництво на раді MonteGobbo</div>
+        <div class="goodman-pill">✓ Оскарження Помилки 403 у ЦНАПі</div>
+        <div class="goodman-pill">✓ Вирішення конфліктів та інцидентів</div>
+      </div>
+      <div class="goodman-reviews">
+        <div class="review-item">
+          <strong>Baydezer:</strong> «Мене підкинуло вибухом на 20 блоків, але Вася довів у суді, що це був спортивний стрибок!»
+        </div>
+        <div class="review-item">
+          <strong>Підозрюваний у дверях:</strong> «Алмази самі опинились у мене, і Вася Гудман переконав у цьому навіть табличку на стіні.»
+        </div>
+      </div>
+      <div class="goodman-footer">
+        <div class="goodman-hotline">ГАРЯЧА ЛІНІЯ: <strong>0-800-VASYA-LAW</strong></div>
+        <button type="button" class="btn btn-goodman" id="call-goodman-btn">⚖️ Викликати адвоката зараз</button>
+      </div>
+      <div id="goodman-call-status" class="goodman-call-status" hidden></div>
+    </div>
+  </div>
+
+  <!-- MODAL: ARTICLE -->
+  <div class="modal" id="article-modal" role="dialog" aria-modal="true" aria-labelledby="article-title" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-dialog modal-article">
+      <button type="button" class="modal-close" data-close-modal aria-label="Закрити">✕</button>
+      <img id="article-img" src="" alt="">
+      <div class="article-body">
+        <div class="article-meta" id="article-meta"></div>
+        <h2 id="article-title"></h2>
+        <div id="article-paragraphs" class="article-paragraphs"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: LIGHTBOX -->
+  <div class="modal" id="lightbox-modal" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-dialog modal-lightbox">
+      <button type="button" class="modal-close" data-close-modal aria-label="Закрити">✕</button>
+      <div class="lightbox-media">
+        <img id="lightbox-img" src="" alt="">
+        <button type="button" class="lb-nav lb-prev" id="lb-prev" aria-label="Попередня локація">‹</button>
+        <button type="button" class="lb-nav lb-next" id="lb-next" aria-label="Наступна локація">›</button>
+      </div>
+      <div class="lightbox-caption">
+        <div class="lightbox-meta" id="lightbox-meta"></div>
+        <h3 id="lightbox-title"></h3>
+        <p id="lightbox-desc"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: VIDEO -->
+  <div class="modal" id="video-modal" role="dialog" aria-modal="true" aria-labelledby="video-modal-title" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-dialog modal-video">
+      <button type="button" class="modal-close" data-close-modal aria-label="Закрити">✕</button>
+      <div class="video-player-box" id="video-player-box"></div>
+      <div class="video-modal-info">
+        <span class="eyebrow eyebrow-gold" id="video-modal-tag"></span>
+        <h3 id="video-modal-title"></h3>
+        <p id="video-modal-desc"></p>
+        <a id="video-yt-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary">▶ Відкрити на YouTube</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: TOMATO CONTRIBUTION -->
+  <div class="modal" id="tomato-modal" role="dialog" aria-modal="true" aria-labelledby="tomato-title" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-dialog modal-tomato">
+      <button type="button" class="modal-close" data-close-modal aria-label="Закрити">✕</button>
+      <span class="eyebrow">ЕКСПЕРТНА КОМІСІЯ MONTEGOBBO</span>
+      <h2 id="tomato-title">🍅 Оцінити ваш вклад у місто</h2>
+      <p>Розкажіть комісії, скільки мільйонів блоків ви поставили, скільки залізниць збудували або скільки душ врятували — ми винесемо справедливий вердикт.</p>
+      <form id="tomato-form">
+        <textarea id="tomato-input" rows="3" placeholder="Наприклад: я 40 годин будував 5-колійну розв'язку в Крижаних Шпилях і робив шейдерні скріни..." required></textarea>
+        <button type="submit" class="btn btn-tomato btn-block">Отримати справедливу оцінку</button>
+      </form>
+      <div id="tomato-result" class="tomato-result" hidden></div>
+    </div>
+  </div>
+
+  <!-- MODAL: EASTER EGGS LIST -->
+  <div class="modal" id="easter-eggs-modal" role="dialog" aria-modal="true" aria-labelledby="eggs-title" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-dialog modal-eggs">
+      <button type="button" class="modal-close" data-close-modal aria-label="Закрити">✕</button>
+      <span class="eyebrow eyebrow-gold">СЕКРЕТНИЙ АРХІВ MONTEGOBBO</span>
+      <h2 id="eggs-title">🥚 Список пасхалок порталу</h2>
+      <p class="eggs-lead">Шпаргалка всіх прихованих реакцій, особливих перепусток і фішок на сайті. Вводьте ці імена у відповідних формах, щоб побачити секрети!</p>
+
+      <div class="eggs-grid">
+        <article class="egg-card">
+          <h4>🏛️ Електронна черга ЦНАП</h4>
+          <p>Унікальні реакції для імен:</p>
+          <div class="egg-tags">
+            <code>Вася</code> <code>Бомж Вася</code> <code>Вася Гудман</code> <code>Вася Саламанка</code>
+            <code>Вова / Володя</code> <code>sovaHays</code> <code>Baydezer</code> <code>Василина</code>
+            <code>Василь / Васьок</code> <code>Діма Сирнік</code> <code>Чєлавек Паук</code> <code>Груба Жінка</code>
+            <code>Маріо</code> <code>Луїджі</code> <code>5опка</code> <code>Містер А / Б / П</code>
+          </div>
+          <a href="#cnap" class="link-btn" data-egg-jump="cnap">Перевірити в ЦНАП →</a>
+        </article>
+
+        <article class="egg-card">
+          <h4>🚐 База бронювання ТЦК СП</h4>
+          <p>Кожен мешканець має власну категорію броні:</p>
+          <div class="egg-tags">
+            <code>А · Вася</code> <code>S · Бомж Вася</code> <code>Б · Вася Гудман</code>
+            <code>Ω · Вова / sovaHays / Baydezer</code> <code>Г · Груба Жінка</code>
+            <code>М · Маріо / Луїджі</code> <code>Х · Містери</code> <code>К · 5опка</code>
+            <code>Ш · Вася Найда</code> <code>В · 13% Сирнік</code> <code>0 · Павук</code> <code>403 · Василина</code>
+          </div>
+          <a href="#tck" class="link-btn" data-egg-jump="tck">Відкрити ТЦК СП →</a>
+        </article>
+
+        <article class="egg-card">
+          <h4>🚆 Вокзал Create — секретні перепустки</h4>
+          <p>Замість звичайного квитка оформляються VIP-карти:</p>
+          <div class="egg-tags">
+            <code>Вася / Бомж Вася / Гудман → GOLDEN PASS</code>
+            <code>sovaHays → FOUNDER PASS</code>
+            <code>Baydezer → DIRECTOR PASS</code>
+            <code>Вова / Володя → SUPREME PASS</code>
+          </div>
+          <a href="#station" class="link-btn" data-egg-jump="station">Перейти на вокзал →</a>
+        </article>
+
+        <article class="egg-card">
+          <h4>🏨 Готель «HOTEL»</h4>
+          <p>Безкоштовні секретні бронювання для верхівки міста:</p>
+          <div class="egg-tags">
+            <code>sovaHays → №HTL-SOVA-01</code>
+            <code>Baydezer → №HTL-BAYD-01</code>
+            <code>Вова / Володя → №HTL-VOVA-01</code>
+          </div>
+          <a href="#hotel" class="link-btn" data-egg-jump="hotel">Забронювати номер →</a>
+        </article>
+
+        <article class="egg-card">
+          <h4>🍅 Комісія Помідора</h4>
+          <p>Згадайте особливе ім'я в описі свого вкладу:</p>
+          <div class="egg-tags">
+            <code>sovaHays / Baydezer → Золотий помідор</code>
+            <code>Вова / Володя → Цілий ящик помідорів</code>
+          </div>
+          <button type="button" class="link-btn" data-open-tomato-from-eggs>Відкрити комісію →</button>
+        </article>
+
+        <article class="egg-card">
+          <h4>📌 Дошка оголошень</h4>
+          <p>Укажіть автором особливого персонажа, щоб отримати золоту шпильку й бейдж:</p>
+          <div class="egg-tags">
+            <code>sovaHays</code> <code>Baydezer</code> <code>Вова / Володя</code>
+          </div>
+          <a href="#board" class="link-btn" data-egg-jump="board">На дошку оголошень →</a>
+        </article>
+
+        <article class="egg-card">
+          <h4>🏗️ Трекер Діми Сирніка</h4>
+          <p>Натисніть кнопку <strong>«Допомогти Дімі достроїти»</strong> кілька разів поспіль і простежте за прогресом та відмазками.</p>
+          <a href="#news" class="link-btn" data-egg-jump="news">Перейти у Вісник →</a>
+        </article>
+
+        <article class="egg-card">
+          <h4>⚖️ Адвокат Вася Гудман &amp; 🕯️ Церква</h4>
+          <p>Викличте адвоката прямо в його візитівці та перевірте всі 6 унікальних відповідей на свічку в Церкві Матінки Божої.</p>
+          <a href="#church" class="link-btn" data-egg-jump="church">До Церкви Матінки Божої →</a>
+        </article>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/lore-data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
