@@ -146,6 +146,11 @@
         el.classList.add("reveal-item", "is-visible");
         return;
       }
+      var rect = el.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0 && rect.top < window.innerHeight - 20) {
+        el.classList.add("reveal-item", "is-visible");
+        return;
+      }
       el.classList.add("reveal-item");
       el.style.setProperty("--reveal-delay", ((idx % 6) * 45) + "ms");
       revealObserver.observe(el);

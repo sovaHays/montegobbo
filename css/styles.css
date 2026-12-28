@@ -5037,7 +5037,7 @@ body {
 h1, h2, h3, h4 {
   font-family: var(--font-display);
   font-weight: 500;
-  color: var(--text);
+  color: inherit;
   text-wrap: balance;
 }
 
@@ -5570,19 +5570,91 @@ textarea:focus {
 .board-banner {
   background: #1f1b16;
   border: 1px solid rgba(239, 233, 222, 0.12);
+  color: #fdfbf7;
   box-shadow: none;
+}
+
+.board-banner h2,
+.cinema-section h2,
+.cinema-section h3,
+.cinema-section h4,
+.casino-section h2,
+.casino-section h3,
+.casino-section h4,
+.timeline-page h2,
+.timeline-page h3,
+.timeline-page h4,
+.hotel-casino-strip h3,
+.hotel-casino-strip h4,
+.uz-board h3,
+.uz-board h4,
+.site-footer h3,
+.site-footer h4 {
+  color: #fdfbf7;
+}
+
+/* Light-surface status pills on TCK booking category cards (WCAG AA contrast) */
+.tck-raid-card .train-status {
+  font-weight: 600;
+}
+
+.tck-raid-card .status-ok {
+  background: #e6f4ea;
+  color: #166534;
+  border: 1px solid rgba(22, 101, 52, 0.22);
+}
+
+.tck-raid-card .status-warn {
+  background: #fef3c7;
+  color: #854d0e;
+  border: 1px solid rgba(133, 77, 14, 0.25);
+}
+
+.tck-raid-card .status-danger {
+  background: #fee2e2;
+  color: #991b1b;
+  border: 1px solid rgba(153, 27, 27, 0.22);
 }
 
 .casino-panel,
 .casino-zone-card {
   background: #1c1a18;
   border: 1px solid rgba(239, 233, 222, 0.1);
+  color: #efe9de;
   box-shadow: none;
+}
+
+.casino-zone-card .station-line-body {
+  background: #1c1a18;
+  color: rgba(239, 233, 222, 0.82);
+}
+
+.casino-zone-card .station-line-body p {
+  color: rgba(239, 233, 222, 0.78);
+}
+
+.casino-zone-card .station-line-body h4 {
+  color: #fdfbf7;
 }
 
 .casino-zone-card:hover {
   border-color: rgba(200, 150, 30, 0.45);
   box-shadow: none;
+}
+
+.hotel-casino-strip {
+  background: #1f1b16;
+  border: 1px solid rgba(239, 233, 222, 0.14);
+  color: #fdfbf7;
+  box-shadow: none;
+}
+
+.hotel-casino-strip .eyebrow-gold {
+  color: #e2b857;
+}
+
+.hotel-casino-strip p {
+  color: rgba(239, 233, 222, 0.82);
 }
 
 .video-card,
