@@ -66,6 +66,7 @@
     syrnikExcuseIdx: 0,
     candleCount: 47,
     lightboxItems: [],
+    initialCnapResultHtml: "",
     lightboxIndex: 0,
     popupIndex: 0,
     popupTimerId: null,
@@ -246,6 +247,10 @@
     }
 
     updateBackButton();
+
+    if (!opts.isInit && prevPage && prevPage !== target) {
+      resetTransientForms();
+    }
 
     var activeSection = qs('.page-view[data-page="' + target + '"]');
     if (activeSection) {
@@ -1313,9 +1318,35 @@
   /* ===========================
      MODALS & LIGHTBOX
   =========================== */
+  function resetTransientForms() {
+    var formIds = ["cnap-form", "tck-form", "candle-form", "hotel-form", "ticket-form", "tomato-form"];
+    formIds.forEach(function (id) {
+      var form = qs("#" + id);
+      if (form && typeof form.reset === "function") form.reset();
+    });
+    var cnapRes = qs("#cnap-result");
+    if (cnapRes && state.initialCnapResultHtml) {
+      cnapRes.className = "cnap-result";
+      cnapRes.innerHTML = state.initialCnapResultHtml;
+    }
+    ["tck-result", "candle-result", "hotel-result", "ticket-result", "tomato-result", "goodman-call-status"].forEach(function (id) {
+      var el = qs("#" + id);
+      if (el) el.hidden = true;
+    });
+  }
+
   function openModal(id) {
     var modal = qs("#" + id);
     if (!modal) return;
+    if (id === "tomato-modal") {
+      var tForm = qs("#tomato-form");
+      if (tForm && typeof tForm.reset === "function") tForm.reset();
+      var tRes = qs("#tomato-result");
+      if (tRes) tRes.hidden = true;
+    } else if (id === "goodman-modal") {
+      var gStatus = qs("#goodman-call-status");
+      if (gStatus) gStatus.hidden = true;
+    }
     modal.hidden = false;
     document.body.style.overflow = "hidden";
   }
@@ -1324,6 +1355,12 @@
     qsa(".modal").forEach(function (m) {
       m.hidden = true;
     });
+    var tForm = qs("#tomato-form");
+    if (tForm && typeof tForm.reset === "function") tForm.reset();
+    var tRes = qs("#tomato-result");
+    if (tRes) tRes.hidden = true;
+    var gStatus = qs("#goodman-call-status");
+    if (gStatus) gStatus.hidden = true;
     var playerBox = qs("#video-player-box");
     if (playerBox) playerBox.innerHTML = "";
     document.body.style.overflow = "";
@@ -1772,57 +1809,57 @@
         if (normPax === "sovahays" || normPax === "совахейс" || normPax === "сова") {
           specialPass = {
             mod: "is-founder-sova",
-            crown: "👑 FOUNDER PASS · ГОЛОВНИЙ ІНЖЕНЕР CREATE",
+            crown: "FOUNDER PASS · ГОЛОВНИЙ ІНЖЕНЕР CREATE",
             code: "MG-SOVA-01",
             subtitle: "ІМЕННИЙ ПЕРЕПУСТ ЗАСНОВНИКА",
             name: "SOVAHAYS",
-            immunity: "★ КАТЕГОРІЯ Ω · ДУХОВНИЙ ТА ІНЖЕНЕРНИЙ ІМУНІТЕТ",
+            immunity: "КАТЕГОРІЯ Ω · ДУХОВНИЙ ТА ІНЖЕНЕРНИЙ ІМУНІТЕТ",
             perks: [
-              "🚂 Особистий мідний паровоз",
-              "⛪ Благословення Церкви Матінки Божої",
-              "🧱 Безлімітний андезит"
+              "Особистий мідний паровоз",
+              "Благословення Церкви Матінки Божої",
+              "Безлімітний андезит"
             ]
           };
         } else if (normPax === "baydezer" || normPax === "байдезер") {
           specialPass = {
             mod: "is-founder-baydezer",
-            crown: "🎬 DIRECTOR PASS · BAYDEZER STUDIOS",
+            crown: "DIRECTOR PASS · BAYDEZER STUDIOS",
             code: "MG-BAYD-01",
             subtitle: "РЕЖИСЕРСЬКИЙ ПРОЇЗНИЙ КВИТОК",
             name: "BAYDEZER",
-            immunity: "★ КАТЕГОРІЯ Ω · ПОВНИЙ ІМУНІТЕТ СПІВЗАСНОВНИКА",
+            immunity: "КАТЕГОРІЯ Ω · ПОВНИЙ ІМУНІТЕТ СПІВЗАСНОВНИКА",
             perks: [
-              "🎥 Вагон-кінозал із червоними кріслами",
-              "🍿 Безлімітний попкорн",
-              "⭐ Місце №1 у першому вагоні"
+              "Вагон-кінозал із червоними кріслами",
+              "Безлімітний попкорн",
+              "Місце №1 у першому вагоні"
             ]
           };
         } else if (normPax === "вова" || normPax === "володя" || normPax === "vova") {
           specialPass = {
             mod: "is-boss-vova",
-            crown: "✈️ SUPREME PASS · АВТОРИТЕТ MONTEGOBBO",
+            crown: "SUPREME PASS · АВТОРИТЕТ MONTEGOBBO",
             code: "MG-VOVA-01",
             subtitle: "ПЕРЕПУСТ ВИЩОГО РІВНЯ ВПЛИВУ",
             name: pax.toUpperCase(),
-            immunity: "★ КАТЕГОРІЯ Ω · УСІ БЕЗЗАПЕРЕЧНО ПІДКОРЯЮТЬСЯ",
+            immunity: "КАТЕГОРІЯ Ω · УСІ БЕЗЗАПЕРЕЧНО ПІДКОРЯЮТЬСЯ",
             perks: [
-              "🛤️ Усі потяги поступаються колією",
-              "✈️ Персональний ангар для біплана",
-              "🫡 Почесний ескорт провідників"
+              "Усі потяги поступаються колією",
+              "Персональний ангар для біплана",
+              "Почесний ескорт провідників"
             ]
           };
         } else if (isVipVasyaName(pax)) {
           specialPass = {
             mod: "",
-            crown: "👑 GOLDEN PASS · MONTEGOBBO VIP",
+            crown: "GOLDEN PASS · MONTEGOBBO VIP",
             code: "V-0001-GOLD",
             subtitle: "ІМЕННИЙ КВИТОК ПЕРШОГО КЛАСУ",
             name: pax.toUpperCase(),
-            immunity: "★ ПОВНИЙ ІМУНІТЕТ ТЦК · ПРІОРИТЕТ №1",
+            immunity: "ПОВНИЙ ІМУНІТЕТ ТЦК · ПРІОРИТЕТ №1",
             perks: [
-              "☕ Безкоштовний чай у золотому підстаканнику",
-              "🧣 Червоний килим на пероні",
-              "🍽️ 2 гарячі голубці у дорогу"
+              "Безкоштовний чай у золотому підстаканнику",
+              "Червоний килим на пероні",
+              "2 гарячі голубці у дорогу"
             ]
           };
         }
@@ -1857,7 +1894,7 @@
           var ticketCode = "CR-" + Math.floor(1000 + Math.random() * 8999);
           res.className = "subpage-result is-ok standard-ticket";
           res.innerHTML =
-            "<strong>🎫 КВИТОК №" +
+            "<strong>КВИТОК №" +
             ticketCode +
             "</strong><p style='margin:6px 0 0;'>Пасажир: <strong>" +
             escapeHtml(pax) +
@@ -2374,6 +2411,8 @@
      INIT
   =========================== */
   function init() {
+    var cnapResEl = qs("#cnap-result");
+    if (cnapResEl) state.initialCnapResultHtml = cnapResEl.innerHTML;
     loadBoardState();
     setupScrollReveal();
     renderTicker();
