@@ -5787,6 +5787,10 @@ textarea:focus {
 }
 
 /* Modal & Toast — quiet, crisp, zero bounce */
+.modal {
+  z-index: 120;
+}
+
 .modal-goodman {
   background: var(--surface);
   border: 1px solid rgba(154, 103, 0, 0.35);

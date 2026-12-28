@@ -2256,6 +2256,23 @@
     document.addEventListener("click", function (e) {
       var target = e.target;
 
+      var eggJump = target.closest("[data-egg-jump]");
+      if (eggJump) {
+        e.preventDefault();
+        e.stopPropagation();
+        closeAllModals();
+        navigateTo(eggJump.getAttribute("data-egg-jump"));
+        return;
+      }
+
+      if (target.closest("[data-open-tomato-from-eggs]")) {
+        e.preventDefault();
+        e.stopPropagation();
+        closeAllModals();
+        openModal("tomato-modal");
+        return;
+      }
+
       var hashLink = target.closest('a[href^="#"]');
       if (hashLink) {
         var page = hashLink.getAttribute("href").slice(1);
@@ -2287,22 +2304,6 @@
 
       if (target.closest("[data-open-eggs]")) {
         openModal("easter-eggs-modal");
-        return;
-      }
-
-      var eggJump = target.closest("[data-egg-jump]");
-      if (eggJump) {
-        e.preventDefault();
-        closeAllModals();
-        navigateTo(eggJump.getAttribute("data-egg-jump"));
-        return;
-      }
-
-      if (target.closest("[data-open-tomato-from-eggs]")) {
-        closeAllModals();
-        var tRes2 = qs("#tomato-result");
-        if (tRes2) tRes2.hidden = true;
-        openModal("tomato-modal");
         return;
       }
 
