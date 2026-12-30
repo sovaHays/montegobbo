@@ -669,6 +669,15 @@ window.MONTEGOBBO_DATA = {
 
   cinemaPosters: [
     {
+      id: "poster-montegobbo-pochatok",
+      title: "MONTEGOBBO: Початок",
+      badge: "БЛОКБАСТЕР",
+      time: "21:00",
+      format: "IMAX · 4DX",
+      image: "assets/img/poster-montegobbo-pochatok.jpg",
+      desc: "Грандіозна блокбастерна сага про зародження міста: sovaHays, Baydezer, Бомж Вася, адвокат Вася Гудман, Вова на синьо-жовтому біплані, Діма Сирнік із першим каменем, Груба Жінка, Маріо та Луїджі об'єднуються перед обличчям космічної загрози з сяючим кубом!"
+    },
+    {
       id: "poster-svo",
       title: "S.V.O: Месники Монтегоббо",
       badge: "ПРЕМ'ЄРА",
