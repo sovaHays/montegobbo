@@ -2438,6 +2438,17 @@
 
     navigateTo(resolvePageFromHash(), { preserveScroll: true, isInit: true });
 
+    if (qs("#new-year-modal")) {
+      setTimeout(function () {
+        var anyOpen = qsa(".modal").some(function (m) {
+          return !m.hidden;
+        });
+        if (!anyOpen) {
+          openModal("new-year-modal");
+        }
+      }, 220);
+    }
+
     try {
       if (sessionStorage.getItem("montegobbo_popup_muted") === "1") {
         state.popupMuted = true;
